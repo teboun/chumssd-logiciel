@@ -1,0 +1,14 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'electron-vite'
+
+export default defineConfig({
+  main: {
+    build: {
+      rollupOptions: { external: ['node:sqlite'] },
+    },
+  },
+  preload: {},
+  renderer: {
+    plugins: [react()],
+  },
+})
