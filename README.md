@@ -48,3 +48,7 @@ npm run e2e        # drives the built app end to end, screenshots in e2e-screens
   too. Restoring makes a safety copy of the current data first.
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for the phases.
+
+## Chumssd Gestion (version web)
+
+`gestion-web/index.html` : logiciel de caisse, stock, commandes atelier, factures, clients, fournisseurs, dépenses et rapports. Il enregistre ses données dans le stockage des artefacts Claude (`window.claude`), donc il fonctionne ouvert depuis claude.ai.
