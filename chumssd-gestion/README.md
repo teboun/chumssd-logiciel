@@ -81,11 +81,6 @@ npm run web          # lancer la version navigateur sur http://localhost:5173
 
 ### Publier une nouvelle version
 
-1. Changez `"version"` dans `chumssd-gestion/package.json` (ex. `1.0.1`).
-2. Créez et poussez un tag :
+Chaque modification de `chumssd-gestion/` envoyée sur `main` relance GitHub Actions. Il fabrique le `.dmg` (Mac) et le `.exe` (Windows) et les met dans la Release `gestion-v<version>`.
 
-```bash
-git tag gestion-v1.0.1 && git push origin gestion-v1.0.1
-```
-
-GitHub Actions fabrique alors le `.dmg` (Mac) et le `.exe` (Windows) et les joint à une nouvelle Release.
+Pour une nouvelle Release, changez `"version"` dans `chumssd-gestion/package.json` (ex. `1.0.1`) avant d’envoyer vos modifications. Sinon, les fichiers de la Release actuelle sont remplacés.
