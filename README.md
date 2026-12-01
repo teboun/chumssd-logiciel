@@ -52,3 +52,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the phases.
 ## Chumssd Gestion (version web)
 
 `gestion-web/index.html` : logiciel de caisse, stock, commandes atelier, factures, clients, fournisseurs, dépenses et rapports. Il enregistre ses données dans le stockage des artefacts Claude (`window.claude`), donc il fonctionne ouvert depuis claude.ai.
+
+## Chumssd Gestion — application Mac, Windows et téléphone
+
+[`chumssd-gestion/`](chumssd-gestion/README.md) : le même logiciel (caisse, ventes, factures, stock, clients, achats, dépenses, rapports), en application de bureau **Mac** et **Windows** et en application web pour **téléphone**. Les données sont en ligne (Supabase) et partagées en temps réel entre tous les appareils, avec un compte **administrateur** et des comptes **employés** (sans accès aux bénéfices, dépenses, achats, rapports ni réglages). Installateurs fabriqués par GitHub Actions avec un tag `gestion-v*`. Voir [chumssd-gestion/README.md](chumssd-gestion/README.md).

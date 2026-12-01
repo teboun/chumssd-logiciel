@@ -1,0 +1,77 @@
+{
+  "name": "chumssd-gestion",
+  "productName": "Chumssd Gestion",
+  "version": "1.0.0",
+  "description": "Logiciel de gestion pour opticien : caisse, ventes, factures, stock, clients.",
+  "main": "desktop/main.js",
+  "author": "Chumssd Optics",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teboun/chumssd-logiciel.git"
+  },
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "web": "npx --yes serve web -l 5173",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "dz.chumssd.gestion",
+    "productName": "Chumssd Gestion",
+    "files": [
+      "desktop/**",
+      "web/**",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "afterPack": "build/adhoc-sign.js",
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Chumssd-Gestion-${version}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Chumssd Gestion"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Chumssd-Gestion-${version}-windows-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Chumssd Gestion"
+    },
+    "publish": null
+  }
+}
