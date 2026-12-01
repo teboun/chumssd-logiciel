@@ -41,7 +41,11 @@ jobs:
         run: npm ci 2>&1 | tee -a build.log
       - name: Build macOS app (.dmg)
         if: runner.os == 'macOS'
-        run: npx electron-builder --mac --publish never 2>&1 | tee -a build.log
+        # One arch at a time: two DMGs built in parallel share the volume name
+        # "/Volumes/Chumssd Gestion" and hdiutil detach fails.
+        run: |
+          npx electron-builder --mac dmg --arm64 --publish never 2>&1 | tee -a build.log
+          npx electron-builder --mac dmg --x64 --publish never 2>&1 | tee -a build.log
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Build Windows installer (.exe)
