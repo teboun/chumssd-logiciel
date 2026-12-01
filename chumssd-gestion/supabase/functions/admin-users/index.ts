@@ -39,6 +39,12 @@ Deno.serve(async (req) => {
   };
 
   if (b.action === "bootstrap") {
+    // The first admin can only be created with the shop's setup code (only its SHA-256 is stored).
+    const { data: sec } = await sb.from("app_secrets").select("value").eq("key", "setup_code_sha256").maybeSingle();
+    const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
+    const hex = Array.from(new Uint8Array(digest), (x) => x.toString(16).padStart(2, "0")).join("");
+    if (!sec?.value || !code || hex !== sec.value) return json({ error: "Code d’installation incorrect." }, 403);
     const { count } = await sb.from("profiles").select("id", { count: "exact", head: true }).eq("role", "admin");
     if ((count ?? 0) > 0) return json({ error: "Un administrateur existe déjà. Connectez-vous." }, 403);
     return create("admin");

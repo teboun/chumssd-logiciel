@@ -22,7 +22,7 @@ Les fichiers d’installation sont dans l’onglet **Releases** du dépôt GitHu
 
 ## Premier démarrage
 
-1. Le premier lancement affiche **Première utilisation** : créez le compte **administrateur** (le gérant).
+1. Le premier lancement affiche **Première utilisation** : créez le compte **administrateur** (le gérant). Il faut le **code d’installation**, connu du gérant seulement : sans lui, personne ne peut créer ce compte.
 2. Dans **Réglages**, remplissez les informations de la boutique (adresse, RC, NIF, NIS, logo, conditions de garantie). Elles apparaissent sur les factures.
 3. Dans **Réglages → Employés et accès**, créez un compte pour chaque employé (e-mail + mot de passe) et donnez-leur ces identifiants.
 
