@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<title>Bladi Auto Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for the dealer, used daily, often on a phone
+   IDEA the dealer's stock ledger: one row per car, switches flipped as cars are reserved and sold
+   PICTURE the stock list itself, each row led by the car's photo or drawing
+   COLOUR same as the site: rojo header, white panels, gold for the add action
+   TYPE Barlow Semi Condensed + Barlow
+   LAYOUT header bar, figures row, toolbar, list; a dialog holds the car form. Phone: rows stack */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3f1,#140b0b);--ink:light-dark(#1d1212,#f1e9e6);--mute:light-dark(#6a5856,#b8a7a3);--line:light-dark(#e6dcd9,#3a2a28);--panel:light-dark(#f7f3f1,#1d1312);--card:light-dark(#fff,#221716);--floor:light-dark(#ebe3df,#2a1c1a);--pri:light-dark(#aa151b,#d0282f);--hero:light-dark(#aa151b,#4c090c);--red:light-dark(#aa151b,#ff7a7a);--acc:#f1bf00;--acc-ink:#2a1d00;--good:light-dark(#1d7a3a,#5cd894);--ff:"Barlow",system-ui,sans-serif;--fd:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;--gut:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ff);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:31}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4vw,40px)}
+h2{font-size:30px}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto}
+.gut{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--hero);color:#fff;padding-block:10px}
+.hbar{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 23px/1 var(--fd);color:#fff;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.tag{font-weight:500;opacity:.85}
+.hend{margin-inline-start:auto;display:flex;align-items:center;gap:12px;font-size:15px}
+#who{opacity:.85;overflow-wrap:anywhere}
+main{padding-block:28px 64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:600 16px/1.2 var(--ff);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--pri);filter:none}
+.btn.white{background:rgba(255,255,255,.14);color:#fff}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:15px}
+.btn.danger{background:#1d1212;color:#fff}
+.dt{color:var(--red)}
+.link{background:none;border:0;padding:4px 0;color:var(--pri);font:500 15px var(--ff);cursor:pointer;justify-self:start;text-decoration:underline}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px}
+input,select,textarea{font:16px var(--ff);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
+textarea{resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--pri);margin:0;flex:none}
+input[type=color]{padding:4px;height:46px;cursor:pointer}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+label.chk{display:flex;align-items:center;gap:10px;cursor:pointer}
+fieldset{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0;display:grid;gap:12px}
+legend{font-weight:600;padding:0 6px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.narrow{max-width:460px;margin:clamp(12px,6vh,64px) auto 0;display:grid;gap:18px}
+.stackf{display:grid;gap:14px}
+.msg{font-weight:500;color:var(--red);min-height:1.5em}
+.msg.ok{color:var(--good)}
+.seg{display:flex;gap:6px}
+.seg button,.tabs button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--ff);cursor:pointer;white-space:nowrap;padding:0 16px}
+.seg button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{flex:0 0 auto}
+.tabs a{margin-inline-start:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:18px}
+.figs div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:grid}
+.figs b{font:700 clamp(26px,3vw,34px)/1.1 var(--fd);white-space:nowrap}
+.figs span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs div:last-child{grid-column:1/-1}.figs b{font-size:24px}}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.toolbar input{flex:1 1 220px;width:auto}
+.toolbar select{flex:0 1 180px;width:auto}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:132px minmax(0,1fr) auto auto auto;gap:16px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px}
+.row.is-sold{opacity:.62}
+.thumb{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:linear-gradient(var(--panel) 0 62%,var(--floor) 62%);display:flex;align-items:flex-end;padding:4px;position:relative}
+.thumb svg{width:100%;height:auto;display:block}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rinfo{display:grid;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--panel);border-radius:6px;padding:2px 8px;font-size:14px;white-space:nowrap}
+.rprice{font:700 22px/1.1 var(--fd);color:var(--red);white-space:nowrap}
+.rflags{display:grid;gap:6px;font-size:15px}
+.ract{display:flex;gap:8px}
+.empty{padding:36px;text-align:center;background:var(--card);border:1.5px dashed var(--line);border-radius:14px}
+@media(max-width:960px){.row{grid-template-columns:120px minmax(0,1fr);padding:10px}.rprice{grid-column:2}.rflags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px}.ract{grid-column:1/-1}.ract .btn{flex:1}}
+.shopf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shopf .full{grid-column:1/-1}
+.shopf .two{grid-column:span 2}
+.shopf h2{grid-column:1/-1}
+@media(max-width:760px){.shopf{grid-template-columns:minmax(0,1fr)}.shopf .two{grid-column:auto}}
+dialog{border:0;padding:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(980px,calc(100vw - 20px));max-height:calc(100dvh - 20px)}
+dialog::backdrop{background:rgba(30,8,8,.6)}
+.dbody{padding:clamp(18px,3vw,30px);display:grid;gap:18px;position:relative}
+.x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.eg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:22px;align-items:start}
+.eprev{position:sticky;top:0;display:grid;gap:8px}
+.eprev .thumb{aspect-ratio:16/10;padding:8px}
+.eprev b{font:700 24px/1.1 var(--fd);color:var(--red)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.optg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 16px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ph{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--panel)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .pb{position:absolute;inset:auto 6px 6px;display:flex;gap:6px;justify-content:space-between}
+.ph button{border:0;border-radius:8px;background:rgba(255,255,255,.92);color:#1d1212;font:600 13px var(--ff);padding:6px 8px;cursor:pointer;min-height:32px}
+.ph .first{position:absolute;top:6px;inset-inline-start:6px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px}
+.up{justify-self:start;cursor:pointer}
+.flags{display:flex;flex-wrap:wrap;gap:10px 24px}
+.row-end{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:760px){.eg{grid-template-columns:minmax(0,1fr)}.eprev{position:static;grid-template-columns:120px minmax(0,1fr);align-items:center}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toast{position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:420px;background:#1d1212;color:#fff;border-radius:12px;padding:12px 16px;font-weight:500;z-index:50;text-align:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4dbe6"/><stop offset="1" stop-color="#26363f"/></linearGradient>
+</defs></svg>
+
+<header class="gut">
+  <div class="wrap hbar">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f1bf00"/><path d="M5 20.5c0-2.2 1-3.2 3.2-3.6l3.4-4h8.6l4.4 4c2 .4 2.4 1.4 2.4 3.6v1.5H5z" fill="#aa151b"/><circle cx="10.5" cy="22" r="2.8" fill="#0f1a14"/><circle cx="21.5" cy="22" r="2.8" fill="#0f1a14"/></svg><span id="aname">Bladi Auto</span></a>
+    <span class="tag">Espace vendeur</span>
+    <div class="hend" id="hend" hidden><span id="who"></span><button type="button" class="btn white sm" id="out">Déconnexion</button></div>
+  </div>
+</header>
+
+<main class="gut"><div class="wrap">
+  <section id="vLoad"><p class="mute">Chargement…</p></section>
+
+  <section id="vAuth" class="card narrow" hidden>
+    <h1>Espace vendeur</h1>
+    <div class="seg"><button type="button" id="tIn" aria-pressed="true">Se connecter</button><button type="button" id="tUp" aria-pressed="false">Créer le compte</button></div>
+    <form id="fAuth" class="stackf" novalidate>
+      <label>E-mail<input id="aemail" type="email" autocomplete="email" inputmode="email"></label>
+      <label>Mot de passe (8 caractères minimum)<input id="apass" type="password" autocomplete="current-password"></label>
+      <button class="btn" type="submit" id="aGo">Se connecter</button>
+      <button class="link" type="button" id="aForgot">Mot de passe oublié ?</button>
+      <p class="msg" id="aMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="vReset" class="card narrow" hidden>
+    <h1>Nouveau mot de passe</h1>
+    <form id="fReset" class="stackf" novalidate>
+      <label>Nouveau mot de passe (8 caractères minimum)<input id="rpass" type="password" autocomplete="new-password"></label>
+      <button class="btn" type="submit">Enregistrer</button>
+      <p class="msg" id="rMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="vClaim" class="card narrow" hidden>
+    <h1>Activer l'espace vendeur</h1>
+    <p class="mute">Première connexion : entrez le code d'installation qui vous a été donné. Il ne fonctionne qu'une seule fois, pour le premier compte.</p>
+    <form id="fClaim" class="stackf" novalidate>
+      <label>Code d'installation<input id="ccode" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+      <button class="btn" type="submit">Activer</button>
+      <p class="msg" id="cMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="vApp" hidden>
+    <div class="tabs"><button type="button" data-tab="cars" aria-pressed="true">Voitures</button><button type="button" data-tab="shop" aria-pressed="false">Infos du garage</button><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">Voir le site</a></div>
+    <div id="pCars">
+      <div class="figs" id="figs"></div>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Rechercher une voiture…" aria-label="Rechercher">
+        <select id="qf" aria-label="Afficher"><option value="">Toutes</option><option value="on">En ligne</option><option value="off">Masquées</option><option value="res">Réservées</option><option value="sold">Vendues</option></select>
+        <button class="btn acc" type="button" id="add">+ Ajouter une voiture</button>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+    <div id="pShop" hidden>
+      <form id="fShop" class="card shopf" novalidate>
+        <h2>Infos affichées sur le site</h2>
+        <label>Nom du garage<input id="sname" maxlength="60"></label>
+        <label>Téléphone affiché<input id="sphone" type="tel" placeholder="0555 00 00 00"></label>
+        <label>Numéro WhatsApp<input id="swa" type="tel" inputmode="numeric" placeholder="0555000000 ou 213555000000"></label>
+        <label class="full">Lien Google Maps<input id="smap" type="url" placeholder="https://maps.app.goo.gl/…"></label>
+        <label>Adresse (français)<input id="saddr_fr"></label>
+        <label>Adresse (arabe)<input id="saddr_ar" dir="rtl"></label>
+        <label>Adresse (anglais)<input id="saddr_en"></label>
+        <label>Horaires (français)<textarea id="shours_fr" rows="3"></textarea></label>
+        <label>Horaires (arabe)<textarea id="shours_ar" rows="3" dir="rtl"></textarea></label>
+        <label>Horaires (anglais)<textarea id="shours_en" rows="3"></textarea></label>
+        <p class="msg full" id="sMsg" role="status"></p>
+        <div class="row-end full"><button class="btn" type="submit">Enregistrer</button></div>
+      </form>
+    </div>
+  </section>
+</div></main>
+
+<dialog id="dEdit">
+  <form id="fEdit" class="dbody" novalidate>
+    <button class="x" type="button" data-close aria-label="Fermer">×</button>
+    <h2 id="eTitle">Ajouter une voiture</h2>
+    <div class="eg">
+      <div class="eprev"><div class="thumb" id="ePic"></div><div><h3 id="eName"></h3><b id="ePrice"></b><p class="mute small" id="eMil"></p></div></div>
+      <div class="g3">
+        <label>Marque *<input id="emake" list="makes" maxlength="60" autocomplete="off"></label>
+        <label>Modèle *<input id="emodel" maxlength="60" autocomplete="off"></label>
+        <label>Version<input id="eversion" maxlength="80" placeholder="1.6 TDI Highline"></label>
+        <label>Année *<input id="eyear" type="number" inputmode="numeric" min="1950" max="2100"></label>
+        <label>Kilométrage<input id="ekm" type="number" inputmode="numeric" min="0" step="1000"></label>
+        <label>Prix (DA) *<input id="eprice" type="number" inputmode="numeric" min="0" step="10000"></label>
+        <label>Carburant<select id="efuel"></select></label>
+        <label>Boîte<select id="egear"></select></label>
+        <label>Carrosserie<select id="ebody"></select></label>
+        <label>État<select id="econd"><option value="used">Occasion</option><option value="new">Neuve</option></select></label>
+        <label>Main<select id="ehand"><option value="0">Neuve (0 km)</option><option value="1">1re main</option><option value="2">2e main</option><option value="3">3e main et +</option></select></label>
+        <label>Puissance (ch)<input id="ehp" type="number" inputmode="numeric" min="1" max="2000"></label>
+        <label>Couleur du dessin<input id="ecolor" type="color"></label>
+      </div>
+    </div>
+    <datalist id="makes"></datalist>
+    <fieldset><legend>Équipements</legend><div class="optg" id="eopts"></div></fieldset>
+    <label>Description visible sur le site<textarea id="enotes" rows="3" maxlength="2000" placeholder="Importée, carnet complet, pneus neufs…"></textarea></label>
+    <fieldset><legend>Photos</legend>
+      <div class="photos" id="ephotos"></div>
+      <label class="btn ghost sm up">+ Ajouter des photos<input id="efile" type="file" accept="image/*" multiple hidden></label>
+      <p class="mute small">La première photo apparaît sur l'annonce. Les photos sont réduites automatiquement avant l'envoi. Sans photo, le dessin est affiché.</p>
+    </fieldset>
+    <div class="flags"><label class="chk"><input type="checkbox" id="epub">En ligne sur le site</label><label class="chk"><input type="checkbox" id="eres">Réservée</label><label class="chk"><input type="checkbox" id="esold">Vendue (retirée du site)</label></div>
+    <p class="msg" id="eMsg" role="status"></p>
+    <div class="row-end"><button class="btn ghost" type="button" data-close>Annuler</button><button class="btn" type="submit" id="eSave">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<dialog id="dConfirm"><div class="dbody"><p id="cfText" style="font-size:18px;font-weight:500;padding-inline-end:40px"></p><div class="row-end"><button class="btn ghost" type="button" id="cfNo">Annuler</button><button class="btn danger" type="button" id="cfYes">Supprimer</button></div></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="car-art.js"></script>
+<script>
+{
+const DB={url:'https://jwohbpgrmmyjggcpbbpv.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp3b2hicGdybW15amdnY3BiYnB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDU5OTksImV4cCI6MjExMTc4MTk5OX0.E4t20KwEFyD_QnZGgoQUA4j2G3WZnicOl2Fv7ttU64k'};
+const BUCKET='car-photos';
+const OPTS={clim:'Climatisation',gps:'GPS',camera:'Caméra de recul',bt:'Bluetooth',jantes:'Jantes alu',toit:'Toit ouvrant',cuir:'Sièges cuir',regul:'Régulateur de vitesse',ecran:'Écran tactile',carnet:"Carnet d'entretien"};
+const FUEL={essence:'Essence',diesel:'Diesel',gpl:'Essence + GPL',hybride:'Hybride',electrique:'Électrique'};
+const GEAR={manuelle:'Manuelle',auto:'Automatique'};
+const BODY={sedan:'Berline',hatch:'Citadine',suv:'SUV',pickup:'Pick-up'};
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('fr-FR');
+const money=n=>nf.format(n)+' DA';
+const here=()=>location.href.split('#')[0].split('?')[0];
+const views=['vLoad','vAuth','vReset','vClaim','vApp'];
+const show=v=>{views.forEach(x=>$('#'+x).hidden=x!==v);$('#hend').hidden=!(v==='vApp'||v==='vClaim')};
+const say=(id,text,ok)=>{const el=$('#'+id);el.textContent=text||'';el.classList.toggle('ok',!!ok)};
+let toastT=0;
+const toast=t=>{const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2800)};
+const ERR=e=>{const m=(e&&e.message)||String(e);
+  if(/Invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';
+  if(/not confirmed/i.test(m))return "Confirmez d'abord votre e-mail : ouvrez le lien reçu, puis reconnectez-vous.";
+  if(/wrong_code/.test(m))return 'Code incorrect.';
+  if(/already_set_up/.test(m))return "L'espace vendeur est déjà activé par un autre compte : ce compte n'y a pas accès.";
+  if(/already registered/i.test(m))return 'Ce compte existe déjà : connectez-vous.';
+  if(/Password should|at least/i.test(m))return 'Mot de passe trop court (8 caractères minimum).';
+  if(/rate limit|too many/i.test(m))return 'Trop de tentatives. Réessayez dans quelques minutes.';
+  if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))return 'Connexion impossible. Vérifiez internet et réessayez.';
+  return m;};
+const busy=async(btn,fn)=>{btn.disabled=true;try{await fn()}finally{btn.disabled=false}};
+const pathOf=u=>{const k='/object/public/'+BUCKET+'/',i=String(u).indexOf(k);return i<0?null:decodeURIComponent(String(u).slice(i+k.length))};
+
+let sb=null;
+try{sb=window.supabase.createClient(DB.url,DB.key)}catch(e){}
+
+/* ---- sign in, sign up, reset, one-time activation ---- */
+let mode='in',recovering=false,uid=null,cars=[],shop=null;
+const setMode=m=>{mode=m;$('#tIn').setAttribute('aria-pressed',m==='in');$('#tUp').setAttribute('aria-pressed',m==='up');$('#aGo').textContent=m==='in'?'Se connecter':'Créer le compte';$('#apass').autocomplete=m==='in'?'current-password':'new-password';$('#aForgot').hidden=m!=='in';say('aMsg','')};
+$('#tIn').onclick=()=>setMode('in');$('#tUp').onclick=()=>setMode('up');
+async function route(session,force){
+  const u=session&&session.user;
+  if(!u){uid=null;show('vAuth');return}
+  if(u.id===uid&&!force)return;
+  uid=u.id;$('#who').textContent=u.email||'';
+  const {data,error}=await sb.from('admins').select('user_id').eq('user_id',u.id).maybeSingle();
+  if(error){show('vAuth');say('aMsg',ERR(error));return}
+  if(!data){show('vClaim');return}
+  show('vApp');loadAll();
+}
+if(!sb){show('vAuth');say('aMsg',"La connexion n'a pas pu se charger (internet ou bloqueur de contenu). Rechargez la page.")}
+else sb.auth.onAuthStateChange((ev,session)=>{
+  if(ev==='PASSWORD_RECOVERY'){recovering=true;show('vReset');return}
+  if(recovering)return;
+  setTimeout(()=>route(session),0);
+});
+$('#fAuth').addEventListener('submit',e=>{e.preventDefault();busy($('#aGo'),async()=>{
+  const email=$('#aemail').value.trim(),password=$('#apass').value;
+  if(!email||password.length<8){say('aMsg','Entrez votre e-mail et un mot de passe de 8 caractères minimum.');return}
+  say('aMsg','');
+  if(mode==='in'){const {error}=await sb.auth.signInWithPassword({email,password});if(error)say('aMsg',ERR(error))}
+  else{const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:here()}});if(error)say('aMsg',ERR(error));else if(!data.session){say('aMsg','Compte créé. Ouvrez le lien de confirmation reçu par e-mail, puis connectez-vous ici.',true);setMode('in')}}
+})});
+$('#aForgot').onclick=()=>busy($('#aForgot'),async()=>{
+  const email=$('#aemail').value.trim();if(!email){say('aMsg',"Entrez d'abord votre e-mail ci-dessus.");return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:here()});
+  say('aMsg',error?ERR(error):'Demande enregistrée : ouvrez le lien reçu par e-mail pour choisir un nouveau mot de passe.',!error);
+});
+$('#fReset').addEventListener('submit',e=>{e.preventDefault();busy(e.submitter||$('#fReset button'),async()=>{
+  const password=$('#rpass').value;if(password.length<8){say('rMsg','8 caractères minimum.');return}
+  const {error}=await sb.auth.updateUser({password});if(error){say('rMsg',ERR(error));return}
+  recovering=false;toast('Mot de passe modifié.');history.replaceState(null,'',here());
+  const {data}=await sb.auth.getSession();route(data.session,true);
+})});
+$('#fClaim').addEventListener('submit',e=>{e.preventDefault();busy(e.submitter||$('#fClaim button'),async()=>{
+  const code=$('#ccode').value.trim();if(!code){say('cMsg',"Entrez le code d'installation.");return}
+  const {error}=await sb.rpc('claim_admin',{code});if(error){say('cMsg',ERR(error));return}
+  toast('Espace vendeur activé.');const {data}=await sb.auth.getSession();route(data.session,true);
+})});
+$('#out').onclick=()=>sb.auth.signOut();
+
+/* ---- data ---- */
+async function loadAll(){
+  $('#list').innerHTML='<p class="empty">Chargement des voitures…</p>';
+  const [c,s]=await Promise.all([sb.from('cars').select('*').order('created_at',{ascending:false}),sb.from('settings').select('*').eq('id',1).maybeSingle()]);
+  if(c.error){$('#list').innerHTML=`<p class="empty">${esc(ERR(c.error))}</p>`;return}
+  cars=c.data.map(r=>({...r,price:+r.price}));shop=s.data;
+  renderList();renderShop();
+}
+function renderFigs(){
+  const on=cars.filter(c=>c.published&&!c.sold);
+  $('#figs').innerHTML=[[on.length,'en ligne'],[cars.filter(c=>c.reserved&&!c.sold).length,'réservées'],[cars.filter(c=>c.sold).length,'vendues'],[money(on.reduce((a,c)=>a+c.price,0)),'valeur du stock en ligne']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+}
+const thumb=c=>c.photos&&c.photos.length?`<img src="${esc(c.photos[0])}" alt="" loading="lazy">`:`<svg viewBox="0 0 400 200" aria-hidden="true">${carG(c)}</svg>`;
+const row=c=>`<article class="row${c.sold?' is-sold':''}">
+<div class="thumb">${thumb(c)}</div>
+<div class="rinfo"><h3>${esc(c.make+' '+c.model)}</h3><p class="mute small">${esc(c.version)}</p><ul class="chips"><li>${esc(c.year)}</li><li>${nf.format(c.km)} km</li><li>${esc(FUEL[c.fuel]||c.fuel)}</li><li>${esc(GEAR[c.gear]||c.gear)}</li>${c.photos.length?`<li>${c.photos.length} photo${c.photos.length>1?'s':''}</li>`:''}</ul></div>
+<p class="rprice">${money(c.price)}</p>
+<div class="rflags"><label class="chk"><input type="checkbox" data-flag="published" data-id="${c.id}"${c.published?' checked':''}>En ligne</label><label class="chk"><input type="checkbox" data-flag="reserved" data-id="${c.id}"${c.reserved?' checked':''}>Réservée</label><label class="chk"><input type="checkbox" data-flag="sold" data-id="${c.id}"${c.sold?' checked':''}>Vendue</label></div>
+<div class="ract"><button type="button" class="btn ghost sm" data-edit="${c.id}">Modifier</button><button type="button" class="btn ghost sm dt" data-del="${c.id}">Supprimer</button></div></article>`;
+function renderList(){
+  renderFigs();
+  const q=$('#q').value.trim().toLowerCase(),f=$('#qf').value;
+  const l=cars.filter(c=>(!q||(c.make+' '+c.model+' '+c.version).toLowerCase().includes(q))&&(!f||(f==='on'&&c.published&&!c.sold)||(f==='off'&&!c.published)||(f==='res'&&c.reserved)||(f==='sold'&&c.sold)));
+  $('#list').innerHTML=l.length?l.map(row).join(''):`<p class="empty">${cars.length?'Aucune voiture ne correspond.':'Aucune voiture pour le moment. Ajoutez la première avec le bouton jaune.'}</p>`;
+  $('#makes').innerHTML=[...new Set(cars.map(c=>c.make))].sort().map(m=>`<option value="${esc(m)}">`).join('');
+}
+$('#q').addEventListener('input',renderList);$('#qf').addEventListener('change',renderList);
+$('#list').addEventListener('change',async e=>{
+  const el=e.target;if(!el.dataset.flag)return;
+  const id=+el.dataset.id,k=el.dataset.flag,v=el.checked,c=cars.find(x=>x.id===id);
+  el.disabled=true;
+  const {error}=await sb.from('cars').update({[k]:v}).eq('id',id);
+  el.disabled=false;
+  if(error){el.checked=!v;toast(ERR(error));return}
+  c[k]=v;renderList();toast('Enregistré.');
+});
+$('#list').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');
+  if(ed)openEdit(cars.find(c=>c.id===+ed.dataset.edit));
+  if(del){
+    const c=cars.find(x=>x.id===+del.dataset.del);
+    if(!await confirmBox(`Supprimer définitivement la ${c.make} ${c.model} ${c.year} et ses photos ?`))return;
+    const {error}=await sb.from('cars').delete().eq('id',c.id);
+    if(error){toast(ERR(error));return}
+    const paths=c.photos.map(pathOf).filter(Boolean);if(paths.length)await sb.storage.from(BUCKET).remove(paths);
+    cars=cars.filter(x=>x.id!==c.id);renderList();toast('Voiture supprimée.');
+  }
+});
+$$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pCars').hidden=b.dataset.tab!=='cars';$('#pShop').hidden=b.dataset.tab!=='shop'});
+function confirmBox(text){
+  return new Promise(res=>{const d=$('#dConfirm');$('#cfText').textContent=text;
+    const done=v=>{$('#cfYes').onclick=$('#cfNo').onclick=d.onclose=null;d.close();res(v)};
+    $('#cfYes').onclick=()=>done(true);$('#cfNo').onclick=()=>done(false);d.onclose=()=>res(false);d.showModal();});
+}
+
+/* ---- car form ---- */
+const opt=o=>Object.entries(o).map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
+$('#efuel').innerHTML=opt(FUEL);$('#egear').innerHTML=opt(GEAR);$('#ebody').innerHTML=opt(BODY);
+$('#eopts').innerHTML=Object.entries(OPTS).map(([k,l])=>`<label class="chk"><input type="checkbox" value="${k}">${esc(l)}</label>`).join('');
+let ed=null;
+const F=['make','model','version','year','km','price','fuel','gear','body','cond','hand','hp','color','notes'];
+function openEdit(c){
+  const d=c||{make:'',model:'',version:'',year:new Date().getFullYear(),km:0,price:'',fuel:'essence',gear:'manuelle',body:'sedan',cond:'used',hand:1,hp:'',color:'#9aa3ab',notes:'',opts:[],photos:[],published:true,reserved:false,sold:false};
+  ed={id:c?c.id:null,photos:[...d.photos],orig:[...d.photos],uploaded:[],saved:false,folder:c?'car-'+c.id:'new-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36))};
+  F.forEach(k=>$('#e'+k).value=d[k]??'');
+  $$('#eopts input').forEach(i=>i.checked=d.opts.includes(i.value));
+  $('#epub').checked=d.published;$('#eres').checked=d.reserved;$('#esold').checked=d.sold;
+  $('#eTitle').textContent=c?'Modifier la voiture':'Ajouter une voiture';
+  say('eMsg','');renderPhotos();preview();$('#dEdit').showModal();
+}
+function preview(){
+  const c={body:$('#ebody').value,color:$('#ecolor').value,photos:ed?ed.photos:[]};
+  $('#ePic').innerHTML=thumb(c);
+  $('#eName').textContent=($('#emake').value+' '+$('#emodel').value).trim()||'Nouvelle voiture';
+  const p=+$('#eprice').value;$('#ePrice').textContent=p?money(p):'';$('#eMil').textContent=p?nf.format(Math.round(p/10000))+' millions de centimes':'';
+}
+$('#fEdit').addEventListener('input',e=>{if(e.target.id!=='efile')preview()});
+function renderPhotos(){
+  $('#ephotos').innerHTML=ed.photos.map((u,i)=>`<div class="ph"><img src="${esc(u)}" alt="">${i?'':'<span class="first">Annonce</span>'}<div class="pb">${i?`<button type="button" data-pfirst="${i}">Mettre en 1re</button>`:'<span></span>'}<button type="button" data-pdel="${i}" aria-label="Retirer la photo">Retirer</button></div></div>`).join('');
+  preview();
+}
+$('#ephotos').addEventListener('click',e=>{
+  const f=e.target.closest('[data-pfirst]'),d=e.target.closest('[data-pdel]');
+  if(f){const [u]=ed.photos.splice(+f.dataset.pfirst,1);ed.photos.unshift(u);renderPhotos()}
+  if(d){ed.photos.splice(+d.dataset.pdel,1);renderPhotos()}
+});
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),cv=document.createElement('canvas');
+    cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+    const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.82));if(b)return {blob:b,type:'image/jpeg',ext:'jpg'};}catch(e){}
+  return {blob:file,type:file.type||'image/jpeg',ext:(file.name.split('.').pop()||'jpg').toLowerCase()};
+}
+$('#efile').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  $('#eSave').disabled=true;
+  for(let i=0;i<files.length;i++){
+    say('eMsg',`Envoi des photos… ${i+1}/${files.length}`,true);
+    const {blob,type,ext}=await shrink(files[i]);
+    const path=`${ed.folder}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+    const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:type,cacheControl:'31536000'});
+    if(error){say('eMsg','Photo non envoyée : '+ERR(error));continue}
+    const url=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    ed.uploaded.push(url);ed.photos.push(url);renderPhotos();
+  }
+  if(/^Envoi/.test($('#eMsg').textContent))say('eMsg','Photos ajoutées. Pensez à enregistrer.',true);
+  $('#eSave').disabled=false;
+});
+$('#fEdit').addEventListener('submit',e=>{e.preventDefault();busy($('#eSave'),async()=>{
+  const v=k=>$('#e'+k).value.trim();
+  if(!v('make')||!v('model')||!v('year')||v('price')===''){say('eMsg','Remplissez au moins la marque, le modèle, l\'année et le prix.');return}
+  const row={make:v('make'),model:v('model'),version:v('version'),year:+v('year'),km:+v('km')||0,price:+v('price'),fuel:v('fuel'),gear:v('gear'),body:v('body'),cond:v('cond'),hand:+v('hand'),hp:+v('hp')||null,color:v('color')||'#9aa3ab',notes:v('notes'),
+    opts:$$('#eopts input:checked').map(i=>i.value),photos:ed.photos,published:$('#epub').checked,reserved:$('#eres').checked,sold:$('#esold').checked};
+  const q=ed.id?sb.from('cars').update(row).eq('id',ed.id):sb.from('cars').insert(row);
+  const {data,error}=await q.select().single();
+  if(error){say('eMsg',ERR(error));return}
+  const gone=[...ed.orig,...ed.uploaded].filter(u=>!ed.photos.includes(u)).map(pathOf).filter(Boolean);
+  if(gone.length)await sb.storage.from(BUCKET).remove(gone);
+  ed.saved=true;
+  const r={...data,price:+data.price};
+  cars=ed.id?cars.map(c=>c.id===r.id?r:c):[r,...cars];
+  renderList();$('#dEdit').close();toast('Voiture enregistrée.');
+})});
+$('#dEdit').addEventListener('close',()=>{
+  if(ed&&!ed.saved){const paths=ed.uploaded.map(pathOf).filter(Boolean);if(paths.length)sb.storage.from(BUCKET).remove(paths)}
+  ed=null;
+});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+$('#add').onclick=()=>openEdit(null);
+
+/* ---- shop details ---- */
+const SF={sname:'name',sphone:'phone',swa:'whatsapp',smap:'map_url',saddr_fr:'address_fr',saddr_ar:'address_ar',saddr_en:'address_en',shours_fr:'hours_fr',shours_ar:'hours_ar',shours_en:'hours_en'};
+function renderShop(){if(!shop)return;for(const id in SF)$('#'+id).value=shop[SF[id]]??'';$('#aname').textContent=shop.name||'Bladi Auto';document.title=(shop.name||'Bladi Auto')+' Admin'}
+$('#fShop').addEventListener('submit',e=>{e.preventDefault();busy(e.submitter||$('#fShop button'),async()=>{
+  const row={};for(const id in SF)row[SF[id]]=$('#'+id).value.trim();
+  let wa=row.whatsapp.replace(/\D/g,'');if(wa.startsWith('00'))wa=wa.slice(2);else if(wa.startsWith('0'))wa='213'+wa.slice(1);row.whatsapp=wa;
+  if(!row.name){say('sMsg','Le nom du garage est obligatoire.');return}
+  const {data,error}=await sb.from('settings').update(row).eq('id',1).select().single();
+  if(error){say('sMsg',ERR(error));return}
+  shop=data;renderShop();say('sMsg','Enregistré. Le site affiche maintenant ces informations.',true);
+})});
+}
+</script>
+</body>
+</html>

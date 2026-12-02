@@ -59,4 +59,12 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the phases.
 
 ## Bladi Auto — site de vente de voitures
 
-[`cars-website/index.html`](cars-website/index.html) : site vitrine d'un vendeur de voitures, en un seul fichier (ouvrir dans un navigateur ou héberger tel quel). Français, arabe (RTL) et anglais ; stock avec filtres, favoris, comparateur (3 voitures), simulateur de crédit, formulaire « vendez votre voiture » et contact WhatsApp. Le stock, le téléphone, WhatsApp et l'adresse se modifient en haut du `<script>` (`SHOP` et `CARS`) ; `photo:'photos/xxx.jpg'` sur une voiture remplace le dessin par une vraie photo.
+[`cars-website/`](cars-website/) : site d'un vendeur de voitures (thème Espagne, rouge et or). Français, arabe (RTL) et anglais.
+
+- `index.html` : le site public (stock avec filtres, favoris, comparateur, galerie photos, simulateur de crédit, « vendez votre voiture », contact WhatsApp). Il lit le stock et les infos du garage dans Supabase (projet `bladi-auto`) ; si la base est injoignable, il affiche des voitures d'exemple avec un avertissement.
+- `admin.html` : l'espace vendeur. Connexion par e-mail et mot de passe ; ajouter, modifier, supprimer une voiture, cocher En ligne / Réservée / Vendue, envoyer des photos (réduites automatiquement), modifier téléphone, WhatsApp, adresse et horaires.
+- Première connexion : créer le compte dans `admin.html`, confirmer l'e-mail, se connecter, puis entrer le **code d'installation** (une seule fois). Seul ce compte peut ensuite modifier le site.
+- `car-art.js` : les dessins de voitures (affichés quand une voiture n'a pas de photo).
+- `supabase/schema.sql` : tables, règles d'accès et stockage des photos.
+
+Les trois fichiers HTML/JS s'hébergent tels quels (Netlify, GitHub Pages…) ou s'ouvrent directement depuis le disque.

@@ -9,13 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE business site for a car dealer in Algeria: confident, plain, local
+/* VOICE business site for a car dealer: confident, plain, warm
    IDEA the showroom price sticker on the windscreen, and the road out of town
-   PICTURE a red saloon driving past Atlas ridges and a white hillside town; every listing drawn in the same hand
-   COLOUR flag green ground, white, flag red for prices and actions, pale gold sun
+   PICTURE a gold saloon driving past sierra ridges, a white village with terracotta roofs and olive trees; every listing drawn in the same hand
+   COLOUR Spanish theme: rojo ground, white, gualda gold sun and calls to action
    TYPE Barlow Semi Condensed 700 (road-sign lettering) + Barlow; IBM Plex Sans Arabic in Arabic
    LAYOUT title and quick search across the top, road scene full width beneath; phone: title, scene, search */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b120e);--ink:light-dark(#0f1a14,#e8efea);--mute:light-dark(#54645a,#9cb0a3);--line:light-dark(#d6dfd9,#2a3a30);--panel:light-dark(#f2f5f3,#121c16);--card:light-dark(#fff,#16211a);--floor:light-dark(#e2e8e4,#1c2a22);--green:light-dark(#006233,#0a7a42);--hero:light-dark(#006233,#00321a);--deep:light-dark(#004d28,#00230f);--red:light-dark(#c40e30,#ff6a80);--redbg:#d21034;--good:light-dark(#007a3d,#5cd894);--tint:light-dark(#bfe0cc,#24563a);--sun:light-dark(#f3e7b6,#cfc596);--m1:light-dark(#1b7a4a,#0e4a2b);--m2:light-dark(#11693c,#0a3d22);--m3:light-dark(#09502c,#062b17);--town:light-dark(#f4f1e7,#aeb8ad);--palm:light-dark(#033a1e,#021b0e);--road:light-dark(#1c2320,#101512);--paint:#e9e3cb;--ff:"Barlow",system-ui,sans-serif;--fd:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;--gut:max(5vw,16px)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140b0b);--ink:light-dark(#1d1212,#f1e9e6);--mute:light-dark(#6a5856,#b8a7a3);--line:light-dark(#e6dcd9,#3a2a28);--panel:light-dark(#f7f3f1,#1d1312);--card:light-dark(#fff,#221716);--floor:light-dark(#ebe3df,#2a1c1a);--pri:light-dark(#aa151b,#d0282f);--hero:light-dark(#aa151b,#4c090c);--deep:light-dark(#7a0e12,#2a0507);--red:light-dark(#aa151b,#ff7a7a);--acc:#f1bf00;--acc-ink:#2a1d00;--good:light-dark(#1d7a3a,#5cd894);--sun:light-dark(#f1bf00,#c99f00);--m1:light-dark(#c2382f,#6a1416);--m2:light-dark(#951217,#5a0e11);--m3:light-dark(#7a0e12,#3d0709);--town:light-dark(#fbf6ec,#c9bfb3);--roof:light-dark(#c8642e,#8f4520);--tree:light-dark(#4a0b0e,#2a0507);--road:light-dark(#241a19,#120c0b);--paint:#f3ead2;--ff:"Barlow",system-ui,sans-serif;--fd:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;--gut:max(5vw,16px)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 :root[lang=ar]{--ff:"IBM Plex Sans Arabic",system-ui,sans-serif;--fd:"IBM Plex Sans Arabic",system-ui,sans-serif}
@@ -36,18 +36,18 @@ p{margin:0}
 .band{padding-block:clamp(40px,5vw,76px)}
 .mute{color:var(--mute)}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--green);color:#fff;font:600 16px/1.2 var(--ff);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:600 16px/1.2 var(--ff);text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{filter:brightness(1.1)}
-.btn.red{background:var(--redbg)}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:var(--green);filter:none}
+.btn.ghost:hover{border-color:var(--pri);filter:none}
 .btn.sm{min-height:40px;padding:8px 14px;font-size:15px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--green) 55%,transparent);outline-offset:2px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px}
 input,select{font:16px var(--ff);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:46px}
-input:focus,select:focus{border-color:var(--green);outline:none}
-input[type=range]{padding:0;border:0;min-height:30px;accent-color:var(--green);background:none}
-input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--green);margin:0;flex:none}
+input:focus,select:focus{border-color:var(--pri);outline:none}
+input[type=range]{padding:0;border:0;min-height:30px;accent-color:var(--pri);background:none}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--pri);margin:0;flex:none}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
 label.chk{display:flex;align-items:center;gap:10px}
 /* header */
@@ -61,7 +61,7 @@ nav a:hover{background:rgba(255,255,255,.14)}
 .tools{display:flex;align-items:center;gap:10px}
 .lang{display:flex;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:#fff;padding:7px 11px;font:600 14px/1 var(--ff);cursor:pointer;min-height:36px}
-.lang button[aria-pressed=true]{background:#fff;color:#006233}
+.lang button[aria-pressed=true]{background:#fff;color:#aa151b}
 .favbtn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:999px;padding:7px 12px;font:600 15px/1 var(--ff);cursor:pointer;min-height:36px}
 .favbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 .favbtn.on svg{fill:#fff}
@@ -94,22 +94,22 @@ nav a:hover{background:rgba(255,255,255,.14)}
 .stock{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
 .filters{position:sticky;top:96px;background:var(--panel);border-radius:16px;padding:18px}
 .ftoggle{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:0;color:var(--ink);font:700 21px/1 var(--fd);pointer-events:none;text-align:start}
-.ftoggle b{font:600 13px/1 var(--ff);background:var(--redbg);color:#fff;border-radius:999px;padding:4px 8px}
+.ftoggle b{font:600 13px/1 var(--ff);background:var(--pri);color:#fff;border-radius:999px;padding:4px 8px}
 .ftoggle b:empty{display:none}
 .fbody{display:grid;gap:14px;margin-top:16px}
-.fbody output{font-weight:600;color:var(--green)}
-:root[data-theme=dark] .fbody output{color:var(--good)}
+.fbody output{font-weight:600;color:var(--pri)}
+:root[data-theme=dark] .fbody output{color:var(--red)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .empty{padding:40px;text-align:center;background:var(--panel);border-radius:16px}
 @media(max-width:880px){.stock{grid-template-columns:minmax(0,1fr)}.filters{position:static;padding:0;background:none}.ftoggle{pointer-events:auto;background:var(--panel);border-radius:12px;padding:12px 16px;min-height:48px;font-size:19px;cursor:pointer}.fbody{display:none;background:var(--panel);border-radius:12px;padding:16px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.filters.open .fbody{display:grid}}
 .car{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.car:hover{border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.car:hover{border-color:color-mix(in srgb,var(--pri) 45%,var(--line))}
 .pic{position:relative;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:8px 10px 2px;background:linear-gradient(var(--panel) 0 64%,var(--floor) 64%);cursor:pointer}
 .pic svg,.pic img{width:100%;height:auto;display:block}
 .pic img{height:100%;object-fit:cover;position:absolute;inset:0}
 .badge{position:absolute;top:12px;inset-inline-start:12px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
-.badge.new{background:var(--green);border-color:transparent;color:#fff}
-.badge.res{background:var(--redbg);border-color:transparent;color:#fff}
+.badge.new{background:var(--acc);border-color:transparent;color:var(--acc-ink)}
+.badge.res{background:var(--ink);border-color:transparent;color:var(--bg)}
 .heart{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .heart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 [aria-pressed=true]>svg{fill:var(--red);stroke:var(--red)}
@@ -127,7 +127,7 @@ nav a:hover{background:rgba(255,255,255,.14)}
 .is-res .pic{opacity:.72}
 /* dialogs */
 dialog{border:0;padding:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(1020px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
-dialog::backdrop{background:rgba(5,20,12,.6)}
+dialog::backdrop{background:rgba(30,8,8,.6)}
 .dbody{padding:clamp(18px,3vw,32px);position:relative}
 .x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;z-index:2}
 .mgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
@@ -137,7 +137,7 @@ dialog::backdrop{background:rgba(5,20,12,.6)}
 .minfo{display:grid;gap:12px}
 .minfo h2{font-size:clamp(30px,3.6vw,42px);padding-inline-end:44px}
 .price.big b{font-size:clamp(32px,4vw,42px)}
-.warn{background:color-mix(in srgb,var(--redbg) 12%,transparent);color:var(--red);padding:10px 12px;border-radius:10px;font-weight:500}
+.warn{background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--red);padding:10px 12px;border-radius:10px;font-weight:500}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .mgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
 .mgrid2 h3{margin-bottom:12px}
@@ -147,7 +147,7 @@ dialog::backdrop{background:rgba(5,20,12,.6)}
 .specs dd{font-weight:600}
 .opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 16px}
 .opts li{display:flex;gap:8px;align-items:center}
-.opts .ic{color:var(--good)}
+.opts .ic{color:var(--pri)}
 @media(max-width:760px){.mgrid,.mgrid2{grid-template-columns:minmax(0,1fr)}.mgrid{gap:18px}}
 .scroll{overflow-x:auto}
 .ctable{border-collapse:collapse;width:100%;min-width:520px}
@@ -171,7 +171,7 @@ dialog::backdrop{background:rgba(5,20,12,.6)}
 .fpanel{background:var(--card);border-radius:16px;padding:22px;display:grid;gap:18px;border:1.5px solid var(--line)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1;min-width:64px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--ff);cursor:pointer;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .fout{background:var(--hero);color:#fff;border-radius:16px;padding:clamp(22px,3vw,34px);display:grid;gap:18px}
 .fout .lbl{color:rgba(255,255,255,.8);font-weight:500}
@@ -190,12 +190,12 @@ dialog::backdrop{background:rgba(5,20,12,.6)}
 .sell .txt{display:grid;gap:16px}
 .ticks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
 .ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-.ticks .ic{color:var(--good);margin-top:2px}
+.ticks .ic{color:var(--pri);margin-top:2px}
 .sform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--panel);padding:22px;border-radius:16px}
 .sform .full{grid-column:1/-1}
 .err{color:var(--red);font-weight:600}
-.ready{grid-column:1/-1;background:var(--card);border:1.5px solid var(--green);border-radius:12px;padding:16px;display:grid;gap:12px}
-.ready blockquote{margin:0;padding-inline-start:12px;border-inline-start:3px solid var(--green);color:var(--mute);overflow-wrap:anywhere}
+.ready{grid-column:1/-1;background:var(--card);border:1.5px solid var(--pri);border-radius:12px;padding:16px;display:grid;gap:12px}
+.ready blockquote{margin:0;padding-inline-start:12px;border-inline-start:3px solid var(--pri);color:var(--mute);overflow-wrap:anywhere}
 @media(max-width:760px){.sell{grid-template-columns:minmax(0,1fr)}.sform{grid-template-columns:minmax(0,1fr)}}
 /* services */
 .serv{background:var(--hero);color:#fff}
@@ -216,6 +216,16 @@ dialog::backdrop{background:rgba(5,20,12,.6)}
 @media(max-width:980px){.contact{grid-template-columns:repeat(3,minmax(0,1fr))}.contact .lead2{grid-column:1/-1}}
 @media(max-width:620px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--deep);color:rgba(255,255,255,.85);padding-block:26px calc(26px + env(safe-area-inset-bottom,0px))}
+footer a{color:inherit}
+.adm{opacity:.7}
+.demo{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-weight:500}
+.notes{white-space:pre-line;margin-top:24px}
+#chours{white-space:pre-line}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal img{position:static;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1d1212;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.gprev{inset-inline-start:8px}
+.gnext{inset-inline-end:8px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:14px}
 </style>
 </head>
@@ -227,7 +237,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
 
 <header class="gut">
   <div class="wrap hbar">
-    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M5 20.5c0-2.2 1-3.2 3.2-3.6l3.4-4h8.6l4.4 4c2 .4 2.4 1.4 2.4 3.6v1.5H5z" fill="#d21034"/><circle cx="10.5" cy="22" r="2.8" fill="#0f1a14"/><circle cx="21.5" cy="22" r="2.8" fill="#0f1a14"/></svg>Bladi Auto</a>
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f1bf00"/><path d="M5 20.5c0-2.2 1-3.2 3.2-3.6l3.4-4h8.6l4.4 4c2 .4 2.4 1.4 2.4 3.6v1.5H5z" fill="#aa151b"/><circle cx="10.5" cy="22" r="2.8" fill="#0f1a14"/><circle cx="21.5" cy="22" r="2.8" fill="#0f1a14"/></svg><span class="sname">Bladi Auto</span></a>
     <nav aria-label="Menu">
       <a href="#stock" data-i="nav_stock"></a>
       <a href="#fin" data-i="nav_fin"></a>
@@ -261,7 +271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
           <label><span data-i="q_make"></span><select id="qmake"></select></label>
           <label><span data-i="q_budget"></span><select id="qbudget"></select></label>
         </div>
-        <button class="btn red" type="submit" data-i="q_go"></button>
+        <button class="btn acc" type="submit" data-i="q_go"></button>
       </form>
     </div>
   </div>
@@ -291,6 +301,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
         </div>
       </aside>
       <div>
+        <p class="demo" id="demo" hidden><span data-i="demo"></span></p>
         <div class="grid" id="grid"></div>
         <p class="empty" id="empty" hidden><span data-i="none"></span></p>
       </div>
@@ -366,14 +377,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
 <section class="band gut" id="contact">
   <div class="wrap contact">
     <div class="lead2"><h2 data-i="ct_t"></h2><p class="mute" data-i="ct_s"></p></div>
-    <div class="cinfo"><h3 data-i="ct_addr"></h3><p data-i="ct_addr_v"></p><a class="btn ghost sm" id="maplink" href="#" target="_blank" rel="noopener" data-i="ct_map"></a></div>
-    <div class="cinfo"><h3 data-i="ct_hours"></h3><p data-i="ct_h1"></p><p data-i="ct_h2"></p></div>
+    <div class="cinfo"><h3 data-i="ct_addr"></h3><p id="caddr"></p><a class="btn ghost sm" id="maplink" href="#" target="_blank" rel="noopener" data-i="ct_map"></a></div>
+    <div class="cinfo"><h3 data-i="ct_hours"></h3><p id="chours"></p></div>
     <div class="cinfo"><h3 data-i="ct_phone"></h3><p class="ph" dir="ltr"></p><a class="btn sm" id="ctwa" href="#" target="_blank" rel="noopener" data-i="m_wa"></a></div>
   </div>
 </section>
 
 <footer class="gut">
-  <div class="wrap"><span>© <span id="yr"></span> Bladi Auto. <span data-i="rights"></span></span><span data-i="sample"></span></div>
+  <div class="wrap"><span>© <span id="yr"></span> <span class="sname">Bladi Auto</span>. <span data-i="rights"></span></span><a href="admin.html" class="adm" data-i="admin"></a></div>
 </footer>
 
 <div class="cbar" id="cbar" hidden><div class="wrap"><b id="csel"></b><div id="cchips" style="display:flex;gap:6px;flex-wrap:wrap"></div><span id="cmsg"></span><div class="end"><button type="button" class="btn ghost sm" id="cclear" data-i="c_clear"></button><button type="button" class="btn sm" id="cgo" data-i="c_go"></button></div></div></div>
@@ -381,12 +392,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justif
 <dialog id="dlg"><div class="dbody" id="dlgBody"></div></dialog>
 <dialog id="cdlg"><div class="dbody"><button class="x" type="button" data-close aria-label="Fermer">×</button><h2 data-i="c_t" style="margin-bottom:6px"></h2><p class="mute" data-i="c_best" style="margin-bottom:16px"></p><div class="scroll" id="ctable"></div></div></dialog>
 
+<script src="car-art.js"></script>
 <script>
 {
-/* ---- business settings: replace with the real ones ---- */
-const SHOP={phone:'0555 00 00 00',wa:'213555000000',map:'https://www.google.com/maps/search/?api=1&query=Bab+Ezzouar+Alger'};
-/* ---- stock: one line per car. photo:'photos/clio.jpg' shows a real photo instead of the drawing ---- */
-const CARS=[
+/* ---- online stock (Supabase). The admin page (admin.html) edits it. ---- */
+const DB={url:'https://jwohbpgrmmyjggcpbbpv.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp3b2hicGdybW15amdnY3BiYnB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDU5OTksImV4cCI6MjExMTc4MTk5OX0.E4t20KwEFyD_QnZGgoQUA4j2G3WZnicOl2Fv7ttU64k'};
+/* ---- shown only if the online stock cannot be reached ---- */
+let SHOP={name:'Bladi Auto',phone:'0555 00 00 00',wa:'213555000000',map:'https://www.google.com/maps/search/?api=1&query=Bab+Ezzouar+Alger',addr:{fr:'Route nationale 5, Bab Ezzouar, Alger',ar:'الطريق الوطني رقم 5، باب الزوار، الجزائر العاصمة',en:'Route Nationale 5, Bab Ezzouar, Algiers'},hours:{fr:'Samedi – jeudi : 9 h – 18 h\nVendredi : fermé',ar:'السبت – الخميس: 9:00 – 18:00\nالجمعة: مغلق',en:'Saturday – Thursday: 9:00 – 18:00\nFriday: closed'}};
+const SAMPLE=[
 {id:1,make:'Renault',model:'Clio 5',ver:'1.0 TCe Intens',year:2022,km:38000,fuel:'essence',gear:'manuelle',body:'hatch',hp:90,color:'#c8102e',price:3450000,cond:'used',hand:1,opts:['clim','bt','camera','regul','jantes','carnet']},
 {id:2,make:'Fiat',model:'Tipo',ver:'1.6 Life',year:2025,km:0,fuel:'essence',gear:'manuelle',body:'sedan',hp:110,color:'#eceeef',price:3690000,cond:'new',hand:0,opts:['clim','bt','ecran','regul']},
 {id:3,make:'Hyundai',model:'Tucson',ver:'2.0 CRDi Premium',year:2018,km:96000,fuel:'diesel',gear:'auto',body:'suv',hp:185,color:'#2d3236',price:5600000,cond:'used',hand:2,opts:['clim','gps','camera','cuir','jantes','toit','regul']},
@@ -400,10 +413,11 @@ const CARS=[
 {id:11,make:'Geely',model:'Coolray',ver:'1.5T Sport',year:2025,km:0,fuel:'essence',gear:'auto',body:'suv',hp:177,color:'#b8bbbe',price:4250000,cond:'new',hand:0,opts:['clim','camera','ecran','toit','regul','jantes']},
 {id:12,make:'Renault',model:'Symbol',ver:'1.5 dCi',year:2019,km:89000,fuel:'diesel',gear:'manuelle',body:'sedan',hp:90,color:'#7a1f2b',price:2380000,cond:'used',hand:1,opts:['clim','bt','carnet']}
 ];
+let CARS=[],loading=true;
 const I={
-fr:{cur:'DA',kmu:'km',hpu:'ch',nav_stock:'Stock',nav_fin:'Financement',nav_sell:'Vendre',nav_contact:'Contact',hero_t:'Des voitures vérifiées, au prix affiché.',hero_s:"Neuves et d'occasion, inspectées avant la vente. Papiers en règle, essai sur place, réponse rapide sur WhatsApp.",st_cars:'voitures en stock',st_new:'neuves',st_from:'prix de départ',q_t:'Trouver ma voiture',q_make:'Marque',q_budget:'Budget max',q_any:'Toutes',q_nolimit:'Sans limite',q_go:'Voir les voitures',stock_t:'Notre stock',f_t:'Filtres',f_q_l:'Recherche',f_q:'Marque, modèle, version…',f_make:'Marque',f_body:'Carrosserie',f_fuel:'Carburant',f_gear:'Boîte',f_cond:'État',f_price:'Prix max',f_year:'Année min',f_fav:'Mes favoris uniquement',f_reset:'Réinitialiser',all:'Tous',sort:'Trier',s_pa:'Prix croissant',s_pd:'Prix décroissant',s_y:'Plus récentes',s_k:'Moins de km',n_cars:'{n} voitures',n_car:'1 voiture',none:'Aucune voiture ne correspond à ces filtres.',essence:'Essence',diesel:'Diesel',gpl:'Essence + GPL',hybride:'Hybride',manuelle:'Manuelle',auto:'Automatique',sedan:'Berline',hatch:'Citadine',suv:'SUV',pickup:'Pick-up',new:'Neuve',used:'Occasion',reserved:'Réservée',details:'Détails',cmp:'Comparer',mil:'{n} millions de centimes',year:'Année',km:'Kilométrage',fuel:'Carburant',gear:'Boîte',body:'Carrosserie',hp:'Puissance',hand:'Main',price:'Prix',h0:'Neuve',h1:'1re main',h2:'2e main',h3:'3e main',m_specs:'Caractéristiques',m_opts:'Équipements',m_wa:'Écrire sur WhatsApp',m_call:'Appeler',m_fin:'Simuler le crédit',m_close:'Fermer',m_res:'Cette voiture est réservée. Demandez-nous une voiture similaire.',fav:'Favori',addfav:'Ajouter aux favoris',wa_car:'Bonjour, je suis intéressé(e) par la {car} {year} affichée à {price}. Est-elle disponible pour un essai ?',wa_hi:'Bonjour, je voudrais des informations sur vos voitures.',o_clim:'Climatisation',o_gps:'GPS',o_camera:'Caméra de recul',o_bt:'Bluetooth',o_jantes:'Jantes alu',o_toit:'Toit ouvrant',o_cuir:'Sièges cuir',o_regul:'Régulateur de vitesse',o_ecran:'Écran tactile',o_carnet:"Carnet d'entretien",c_sel:'{n}/3 à comparer',c_go:'Comparer',c_clear:'Vider',c_t:'Comparaison',c_max:'3 voitures au maximum.',c_best:'La meilleure valeur de chaque ligne est en vert.',fin_t:'Simulez votre crédit',fin_s:"Choisissez une voiture du stock ou entrez un prix, puis réglez l'apport et la durée.",fin_car:'Voiture du stock',fin_other:'Autre prix',fin_price:'Prix du véhicule (DA)',fin_down:'Apport',fin_months:'Durée',months:'{n} mois',fin_rate:'Taux annuel (%)',fin_mo:'Mensualité estimée',per_mo:'par mois pendant {n} mois',fin_dp:'Apport',fin_loan:'Montant financé',fin_int:'Coût du crédit',fin_total:'Coût total',fin_note:"Simulation indicative. Le taux, l'apport minimum et la formule (crédit classique ou mourabaha) sont fixés par votre banque.",sell_t:'Vendez ou échangez votre voiture',sell_s:'Décrivez votre voiture : nous vous rappelons avec une offre de rachat, ou de reprise sur une voiture du stock.',sell_l1:'Estimation gratuite après inspection sur place',sell_l2:'Paiement le jour de la vente',sell_l3:'Nous préparons la mutation avec vous',s_make:'Marque',s_model:'Modèle',s_year:'Année',s_km:'Kilométrage',s_price:'Prix souhaité (DA)',s_phone:'Votre téléphone',s_city:'Wilaya',s_go:'Préparer le message',s_err:'Indiquez au moins la marque, le modèle et votre téléphone.',s_ready:'Message prêt. Envoyez-le sur WhatsApp, ou appelez-nous au',s_open:'Ouvrir WhatsApp',sell_msg:'Bonjour, je souhaite vendre ma voiture : {make} {model} {year}, {km} km, prix souhaité {price} DA. Wilaya : {city}. Mon numéro : {phone}.',sv_t:'Acheter chez nous',sv1:'Inspection avant vente',sv1d:'Moteur, boîte, carrosserie et électronique contrôlés ; le rapport vous est remis.',sv2:'Papiers en règle',sv2d:'Carte grise, contrôle technique et mutation préparés avec vous.',sv3:'Reprise de votre voiture',sv3d:'Votre ancienne voiture est déduite du prix, estimée le jour même.',sv4:'Financement',sv4d:'Dossier de crédit ou de mourabaha préparé avec votre banque.',ct_t:'Passez voir les voitures',ct_s:"Essai avec ou sans rendez-vous, aux heures d'ouverture.",ct_addr:'Adresse',ct_addr_v:'Route nationale 5, Bab Ezzouar, Alger',ct_hours:'Horaires',ct_h1:'Samedi – jeudi : 9 h – 18 h',ct_h2:'Vendredi : fermé',ct_phone:'Téléphone et WhatsApp',ct_map:'Itinéraire Google Maps',rights:'Tous droits réservés.',sample:'Voitures, prix, adresse et numéros affichés : exemples à remplacer.'},
-ar:{cur:'دج',kmu:'كم',hpu:'حصان',nav_stock:'السيارات',nav_fin:'التمويل',nav_sell:'بيع سيارتك',nav_contact:'اتصل بنا',hero_t:'سيارات مفحوصة، بسعر واضح.',hero_s:'سيارات جديدة ومستعملة تُفحص قبل البيع. وثائق قانونية، تجربة في المعرض، ورد سريع على واتساب.',st_cars:'سيارة متوفرة',st_new:'جديدة',st_from:'ابتداءً من',q_t:'ابحث عن سيارتك',q_make:'العلامة',q_budget:'الميزانية القصوى',q_any:'الكل',q_nolimit:'بدون حد',q_go:'عرض السيارات',stock_t:'سياراتنا',f_t:'تصفية',f_q_l:'بحث',f_q:'العلامة، الطراز…',f_make:'العلامة',f_body:'الهيكل',f_fuel:'الوقود',f_gear:'علبة السرعة',f_cond:'الحالة',f_price:'السعر الأقصى',f_year:'السنة الدنيا',f_fav:'المفضلة فقط',f_reset:'إعادة الضبط',all:'الكل',sort:'ترتيب',s_pa:'الأقل سعراً',s_pd:'الأعلى سعراً',s_y:'الأحدث',s_k:'الأقل كيلومترات',n_cars:'النتائج: {n}',n_car:'النتائج: 1',none:'لا توجد سيارة تطابق هذه المعايير.',essence:'بنزين',diesel:'ديزل',gpl:'بنزين + سيرغاز',hybride:'هجين',manuelle:'يدوية',auto:'أوتوماتيكية',sedan:'سيدان',hatch:'سيارة مدينة',suv:'SUV',pickup:'بيك أب',new:'جديدة',used:'مستعملة',reserved:'محجوزة',details:'التفاصيل',cmp:'قارن',mil:'{n} مليون سنتيم',year:'السنة',km:'المسافة المقطوعة',fuel:'الوقود',gear:'علبة السرعة',body:'الهيكل',hp:'القوة',hand:'المالك',price:'السعر',h0:'جديدة',h1:'المالك الأول',h2:'المالك الثاني',h3:'المالك الثالث',m_specs:'المواصفات',m_opts:'التجهيزات',m_wa:'راسلنا على واتساب',m_call:'اتصل',m_fin:'احسب القرض',m_close:'إغلاق',m_res:'هذه السيارة محجوزة. اطلب منا سيارة مماثلة.',fav:'المفضلة',addfav:'أضف إلى المفضلة',wa_car:'السلام عليكم، أنا مهتم بسيارة {car} {year} المعروضة بسعر {price}. هل هي متوفرة للتجربة؟',wa_hi:'السلام عليكم، أريد معلومات عن سياراتكم.',o_clim:'مكيف',o_gps:'نظام ملاحة GPS',o_camera:'كاميرا خلفية',o_bt:'بلوتوث',o_jantes:'جنوط ألمنيوم',o_toit:'سقف متحرك',o_cuir:'مقاعد جلدية',o_regul:'مثبت السرعة',o_ecran:'شاشة لمس',o_carnet:'دفتر الصيانة',c_sel:'{n}/3 للمقارنة',c_go:'قارن',c_clear:'إفراغ',c_t:'المقارنة',c_max:'3 سيارات كحد أقصى.',c_best:'أفضل قيمة في كل سطر باللون الأخضر.',fin_t:'احسب قرضك',fin_s:'اختر سيارة من المعرض أو أدخل سعراً، ثم حدد الدفعة الأولى والمدة.',fin_car:'سيارة من المعرض',fin_other:'سعر آخر',fin_price:'سعر السيارة (دج)',fin_down:'الدفعة الأولى',fin_months:'المدة',months:'{n} شهراً',fin_rate:'النسبة السنوية (%)',fin_mo:'القسط الشهري التقديري',per_mo:'شهرياً لمدة {n} شهراً',fin_dp:'الدفعة الأولى',fin_loan:'المبلغ الممول',fin_int:'تكلفة القرض',fin_total:'التكلفة الإجمالية',fin_note:'محاكاة تقريبية. النسبة والدفعة الدنيا والصيغة (قرض كلاسيكي أو مرابحة) يحددها بنكك.',sell_t:'بع أو استبدل سيارتك',sell_s:'صف سيارتك وسنتصل بك بعرض شراء، أو استبدال بسيارة من المعرض.',sell_l1:'تقييم مجاني بعد الفحص في المعرض',sell_l2:'الدفع يوم البيع',sell_l3:'نحضّر معك إجراءات تحويل الملكية',s_make:'العلامة',s_model:'الطراز',s_year:'السنة',s_km:'الكيلومترات',s_price:'السعر المطلوب (دج)',s_phone:'رقم هاتفك',s_city:'الولاية',s_go:'تحضير الرسالة',s_err:'أدخل على الأقل العلامة والطراز ورقم هاتفك.',s_ready:'الرسالة جاهزة. أرسلها على واتساب أو اتصل بنا على',s_open:'فتح واتساب',sell_msg:'السلام عليكم، أريد بيع سيارتي: {make} {model} {year}، {km} كم، السعر المطلوب {price} دج. الولاية: {city}. رقمي: {phone}.',sv_t:'لماذا تشتري منا',sv1:'فحص قبل البيع',sv1d:'فحص المحرك وعلبة السرعة والهيكل والإلكترونيات، ويُسلَّم لك التقرير.',sv2:'وثائق قانونية',sv2d:'البطاقة الرمادية والمراقبة التقنية وتحويل الملكية نحضّرها معك.',sv3:'استبدال سيارتك',sv3d:'قيمة سيارتك القديمة تُخصم من السعر، وتُقيَّم في نفس اليوم.',sv4:'التمويل',sv4d:'نحضّر معك ملف القرض أو المرابحة مع بنكك.',ct_t:'زورونا لرؤية السيارات',ct_s:'التجربة بموعد أو بدونه خلال أوقات العمل.',ct_addr:'العنوان',ct_addr_v:'الطريق الوطني رقم 5، باب الزوار، الجزائر العاصمة',ct_hours:'أوقات العمل',ct_h1:'السبت – الخميس: 9:00 – 18:00',ct_h2:'الجمعة: مغلق',ct_phone:'الهاتف وواتساب',ct_map:'الاتجاهات على خرائط Google',rights:'جميع الحقوق محفوظة.',sample:'السيارات والأسعار والعنوان والأرقام المعروضة أمثلة للاستبدال.'},
-en:{cur:'DA',kmu:'km',hpu:'hp',nav_stock:'Cars',nav_fin:'Financing',nav_sell:'Sell',nav_contact:'Contact',hero_t:'Inspected cars, at the price shown.',hero_s:'New and used, checked before sale. Papers in order, test drives on site, quick answers on WhatsApp.',st_cars:'cars in stock',st_new:'brand new',st_from:'starting price',q_t:'Find my car',q_make:'Make',q_budget:'Max budget',q_any:'All',q_nolimit:'No limit',q_go:'Show cars',stock_t:'Our cars',f_t:'Filters',f_q_l:'Search',f_q:'Make, model, trim…',f_make:'Make',f_body:'Body',f_fuel:'Fuel',f_gear:'Gearbox',f_cond:'Condition',f_price:'Max price',f_year:'Min year',f_fav:'My favourites only',f_reset:'Reset',all:'All',sort:'Sort',s_pa:'Price, low to high',s_pd:'Price, high to low',s_y:'Newest',s_k:'Lowest mileage',n_cars:'{n} cars',n_car:'1 car',none:'No car matches these filters.',essence:'Petrol',diesel:'Diesel',gpl:'Petrol + LPG',hybride:'Hybrid',manuelle:'Manual',auto:'Automatic',sedan:'Saloon',hatch:'Hatchback',suv:'SUV',pickup:'Pick-up',new:'New',used:'Used',reserved:'Reserved',details:'Details',cmp:'Compare',mil:'{n} million centimes',year:'Year',km:'Mileage',fuel:'Fuel',gear:'Gearbox',body:'Body',hp:'Power',hand:'Owners',price:'Price',h0:'New',h1:'1 owner',h2:'2 owners',h3:'3 owners',m_specs:'Specifications',m_opts:'Equipment',m_wa:'Message on WhatsApp',m_call:'Call',m_fin:'Estimate a loan',m_close:'Close',m_res:'This car is reserved. Ask us for a similar one.',fav:'Favourite',addfav:'Add to favourites',wa_car:"Hello, I'm interested in the {car} {year} listed at {price}. Is it available for a test drive?",wa_hi:"Hello, I'd like information about your cars.",o_clim:'Air conditioning',o_gps:'Navigation',o_camera:'Reversing camera',o_bt:'Bluetooth',o_jantes:'Alloy wheels',o_toit:'Sunroof',o_cuir:'Leather seats',o_regul:'Cruise control',o_ecran:'Touchscreen',o_carnet:'Service book',c_sel:'{n}/3 to compare',c_go:'Compare',c_clear:'Clear',c_t:'Comparison',c_max:'3 cars at most.',c_best:'The best value in each row is in green.',fin_t:'Estimate your loan',fin_s:'Pick a car from stock or enter a price, then set the deposit and term.',fin_car:'Car from stock',fin_other:'Other price',fin_price:'Vehicle price (DA)',fin_down:'Deposit',fin_months:'Term',months:'{n} months',fin_rate:'Annual rate (%)',fin_mo:'Estimated monthly payment',per_mo:'per month for {n} months',fin_dp:'Deposit',fin_loan:'Amount financed',fin_int:'Cost of credit',fin_total:'Total cost',fin_note:'Indicative estimate. Rate, minimum deposit and formula (standard loan or murabaha) are set by your bank.',sell_t:'Sell or trade in your car',sell_s:"Describe your car and we'll call you back with a purchase offer, or a trade-in on a car from stock.",sell_l1:'Free valuation after an on-site inspection',sell_l2:'Paid on the day of sale',sell_l3:'We prepare the ownership transfer with you',s_make:'Make',s_model:'Model',s_year:'Year',s_km:'Mileage',s_price:'Asking price (DA)',s_phone:'Your phone',s_city:'Wilaya',s_go:'Prepare message',s_err:'Enter at least the make, model and your phone.',s_ready:'Message ready. Send it on WhatsApp, or call us on',s_open:'Open WhatsApp',sell_msg:"Hello, I'd like to sell my car: {make} {model} {year}, {km} km, asking {price} DA. Wilaya: {city}. My number: {phone}.",sv_t:'Why buy from us',sv1:'Pre-sale inspection',sv1d:'Engine, gearbox, body and electronics checked; you get the report.',sv2:'Papers in order',sv2d:'Registration, roadworthiness test and transfer prepared with you.',sv3:'Trade-in',sv3d:'Your old car comes off the price, valued the same day.',sv4:'Financing',sv4d:'Loan or murabaha file prepared with your bank.',ct_t:'Come and see the cars',ct_s:'Test drives with or without an appointment, during opening hours.',ct_addr:'Address',ct_addr_v:'Route Nationale 5, Bab Ezzouar, Algiers',ct_hours:'Opening hours',ct_h1:'Saturday – Thursday: 9:00 – 18:00',ct_h2:'Friday: closed',ct_phone:'Phone and WhatsApp',ct_map:'Directions on Google Maps',rights:'All rights reserved.',sample:'Cars, prices, address and numbers shown are examples to replace.'}
+fr:{cur:'DA',kmu:'km',hpu:'ch',nav_stock:'Stock',nav_fin:'Financement',nav_sell:'Vendre',nav_contact:'Contact',hero_t:'Des voitures vérifiées, au prix affiché.',hero_s:"Neuves et d'occasion, inspectées avant la vente. Papiers en règle, essai sur place, réponse rapide sur WhatsApp.",st_cars:'voitures en stock',st_new:'neuves',st_from:'prix de départ',q_t:'Trouver ma voiture',q_make:'Marque',q_budget:'Budget max',q_any:'Toutes',q_nolimit:'Sans limite',q_go:'Voir les voitures',stock_t:'Notre stock',f_t:'Filtres',f_q_l:'Recherche',f_q:'Marque, modèle, version…',f_make:'Marque',f_body:'Carrosserie',f_fuel:'Carburant',f_gear:'Boîte',f_cond:'État',f_price:'Prix max',f_year:'Année min',f_fav:'Mes favoris uniquement',f_reset:'Réinitialiser',all:'Tous',sort:'Trier',s_pa:'Prix croissant',s_pd:'Prix décroissant',s_y:'Plus récentes',s_k:'Moins de km',n_cars:'{n} voitures',n_car:'1 voiture',none:'Aucune voiture ne correspond à ces filtres.',essence:'Essence',diesel:'Diesel',gpl:'Essence + GPL',hybride:'Hybride',manuelle:'Manuelle',auto:'Automatique',sedan:'Berline',hatch:'Citadine',suv:'SUV',pickup:'Pick-up',new:'Neuve',used:'Occasion',reserved:'Réservée',details:'Détails',cmp:'Comparer',mil:'{n} millions de centimes',year:'Année',km:'Kilométrage',fuel:'Carburant',gear:'Boîte',body:'Carrosserie',hp:'Puissance',hand:'Main',price:'Prix',h0:'Neuve',h1:'1re main',h2:'2e main',h3:'3e main et +',m_specs:'Caractéristiques',m_opts:'Équipements',m_wa:'Écrire sur WhatsApp',m_call:'Appeler',m_fin:'Simuler le crédit',m_close:'Fermer',m_res:'Cette voiture est réservée. Demandez-nous une voiture similaire.',fav:'Favori',addfav:'Ajouter aux favoris',wa_car:'Bonjour, je suis intéressé(e) par la {car} {year} affichée à {price}. Est-elle disponible pour un essai ?',wa_hi:'Bonjour, je voudrais des informations sur vos voitures.',o_clim:'Climatisation',o_gps:'GPS',o_camera:'Caméra de recul',o_bt:'Bluetooth',o_jantes:'Jantes alu',o_toit:'Toit ouvrant',o_cuir:'Sièges cuir',o_regul:'Régulateur de vitesse',o_ecran:'Écran tactile',o_carnet:"Carnet d'entretien",c_sel:'{n}/3 à comparer',c_go:'Comparer',c_clear:'Vider',c_t:'Comparaison',c_max:'3 voitures au maximum.',c_best:'La meilleure valeur de chaque ligne est en vert.',fin_t:'Simulez votre crédit',fin_s:"Choisissez une voiture du stock ou entrez un prix, puis réglez l'apport et la durée.",fin_car:'Voiture du stock',fin_other:'Autre prix',fin_price:'Prix du véhicule (DA)',fin_down:'Apport',fin_months:'Durée',months:'{n} mois',fin_rate:'Taux annuel (%)',fin_mo:'Mensualité estimée',per_mo:'par mois pendant {n} mois',fin_dp:'Apport',fin_loan:'Montant financé',fin_int:'Coût du crédit',fin_total:'Coût total',fin_note:"Simulation indicative. Le taux, l'apport minimum et la formule (crédit classique ou mourabaha) sont fixés par votre banque.",sell_t:'Vendez ou échangez votre voiture',sell_s:'Décrivez votre voiture : nous vous rappelons avec une offre de rachat, ou de reprise sur une voiture du stock.',sell_l1:'Estimation gratuite après inspection sur place',sell_l2:'Paiement le jour de la vente',sell_l3:'Nous préparons la mutation avec vous',s_make:'Marque',s_model:'Modèle',s_year:'Année',s_km:'Kilométrage',s_price:'Prix souhaité (DA)',s_phone:'Votre téléphone',s_city:'Wilaya',s_go:'Préparer le message',s_err:'Indiquez au moins la marque, le modèle et votre téléphone.',s_ready:'Message prêt. Envoyez-le sur WhatsApp, ou appelez-nous au',s_open:'Ouvrir WhatsApp',sell_msg:'Bonjour, je souhaite vendre ma voiture : {make} {model} {year}, {km} km, prix souhaité {price} DA. Wilaya : {city}. Mon numéro : {phone}.',sv_t:'Acheter chez nous',sv1:'Inspection avant vente',sv1d:'Moteur, boîte, carrosserie et électronique contrôlés ; le rapport vous est remis.',sv2:'Papiers en règle',sv2d:'Carte grise, contrôle technique et mutation préparés avec vous.',sv3:'Reprise de votre voiture',sv3d:'Votre ancienne voiture est déduite du prix, estimée le jour même.',sv4:'Financement',sv4d:'Dossier de crédit ou de mourabaha préparé avec votre banque.',ct_t:'Passez voir les voitures',ct_s:"Essai avec ou sans rendez-vous, aux heures d'ouverture.",ct_addr:'Adresse',ct_hours:'Horaires',ct_phone:'Téléphone et WhatsApp',ct_map:'Itinéraire Google Maps',rights:'Tous droits réservés.',admin:'Espace vendeur',electrique:'Électrique',demo:"Stock en ligne indisponible pour l'instant : voitures d'exemple affichées.",loading:'Chargement du stock…',m_notes:'Description',prev:'Photo précédente',next:'Photo suivante'},
+ar:{cur:'دج',kmu:'كم',hpu:'حصان',nav_stock:'السيارات',nav_fin:'التمويل',nav_sell:'بيع سيارتك',nav_contact:'اتصل بنا',hero_t:'سيارات مفحوصة، بسعر واضح.',hero_s:'سيارات جديدة ومستعملة تُفحص قبل البيع. وثائق قانونية، تجربة في المعرض، ورد سريع على واتساب.',st_cars:'سيارة متوفرة',st_new:'جديدة',st_from:'ابتداءً من',q_t:'ابحث عن سيارتك',q_make:'العلامة',q_budget:'الميزانية القصوى',q_any:'الكل',q_nolimit:'بدون حد',q_go:'عرض السيارات',stock_t:'سياراتنا',f_t:'تصفية',f_q_l:'بحث',f_q:'العلامة، الطراز…',f_make:'العلامة',f_body:'الهيكل',f_fuel:'الوقود',f_gear:'علبة السرعة',f_cond:'الحالة',f_price:'السعر الأقصى',f_year:'السنة الدنيا',f_fav:'المفضلة فقط',f_reset:'إعادة الضبط',all:'الكل',sort:'ترتيب',s_pa:'الأقل سعراً',s_pd:'الأعلى سعراً',s_y:'الأحدث',s_k:'الأقل كيلومترات',n_cars:'النتائج: {n}',n_car:'النتائج: 1',none:'لا توجد سيارة تطابق هذه المعايير.',essence:'بنزين',diesel:'ديزل',gpl:'بنزين + سيرغاز',hybride:'هجين',manuelle:'يدوية',auto:'أوتوماتيكية',sedan:'سيدان',hatch:'سيارة مدينة',suv:'SUV',pickup:'بيك أب',new:'جديدة',used:'مستعملة',reserved:'محجوزة',details:'التفاصيل',cmp:'قارن',mil:'{n} مليون سنتيم',year:'السنة',km:'المسافة المقطوعة',fuel:'الوقود',gear:'علبة السرعة',body:'الهيكل',hp:'القوة',hand:'المالك',price:'السعر',h0:'جديدة',h1:'المالك الأول',h2:'المالك الثاني',h3:'المالك الثالث أو أكثر',m_specs:'المواصفات',m_opts:'التجهيزات',m_wa:'راسلنا على واتساب',m_call:'اتصل',m_fin:'احسب القرض',m_close:'إغلاق',m_res:'هذه السيارة محجوزة. اطلب منا سيارة مماثلة.',fav:'المفضلة',addfav:'أضف إلى المفضلة',wa_car:'السلام عليكم، أنا مهتم بسيارة {car} {year} المعروضة بسعر {price}. هل هي متوفرة للتجربة؟',wa_hi:'السلام عليكم، أريد معلومات عن سياراتكم.',o_clim:'مكيف',o_gps:'نظام ملاحة GPS',o_camera:'كاميرا خلفية',o_bt:'بلوتوث',o_jantes:'جنوط ألمنيوم',o_toit:'سقف متحرك',o_cuir:'مقاعد جلدية',o_regul:'مثبت السرعة',o_ecran:'شاشة لمس',o_carnet:'دفتر الصيانة',c_sel:'{n}/3 للمقارنة',c_go:'قارن',c_clear:'إفراغ',c_t:'المقارنة',c_max:'3 سيارات كحد أقصى.',c_best:'أفضل قيمة في كل سطر باللون الأخضر.',fin_t:'احسب قرضك',fin_s:'اختر سيارة من المعرض أو أدخل سعراً، ثم حدد الدفعة الأولى والمدة.',fin_car:'سيارة من المعرض',fin_other:'سعر آخر',fin_price:'سعر السيارة (دج)',fin_down:'الدفعة الأولى',fin_months:'المدة',months:'{n} شهراً',fin_rate:'النسبة السنوية (%)',fin_mo:'القسط الشهري التقديري',per_mo:'شهرياً لمدة {n} شهراً',fin_dp:'الدفعة الأولى',fin_loan:'المبلغ الممول',fin_int:'تكلفة القرض',fin_total:'التكلفة الإجمالية',fin_note:'محاكاة تقريبية. النسبة والدفعة الدنيا والصيغة (قرض كلاسيكي أو مرابحة) يحددها بنكك.',sell_t:'بع أو استبدل سيارتك',sell_s:'صف سيارتك وسنتصل بك بعرض شراء، أو استبدال بسيارة من المعرض.',sell_l1:'تقييم مجاني بعد الفحص في المعرض',sell_l2:'الدفع يوم البيع',sell_l3:'نحضّر معك إجراءات تحويل الملكية',s_make:'العلامة',s_model:'الطراز',s_year:'السنة',s_km:'الكيلومترات',s_price:'السعر المطلوب (دج)',s_phone:'رقم هاتفك',s_city:'الولاية',s_go:'تحضير الرسالة',s_err:'أدخل على الأقل العلامة والطراز ورقم هاتفك.',s_ready:'الرسالة جاهزة. أرسلها على واتساب أو اتصل بنا على',s_open:'فتح واتساب',sell_msg:'السلام عليكم، أريد بيع سيارتي: {make} {model} {year}، {km} كم، السعر المطلوب {price} دج. الولاية: {city}. رقمي: {phone}.',sv_t:'لماذا تشتري منا',sv1:'فحص قبل البيع',sv1d:'فحص المحرك وعلبة السرعة والهيكل والإلكترونيات، ويُسلَّم لك التقرير.',sv2:'وثائق قانونية',sv2d:'البطاقة الرمادية والمراقبة التقنية وتحويل الملكية نحضّرها معك.',sv3:'استبدال سيارتك',sv3d:'قيمة سيارتك القديمة تُخصم من السعر، وتُقيَّم في نفس اليوم.',sv4:'التمويل',sv4d:'نحضّر معك ملف القرض أو المرابحة مع بنكك.',ct_t:'زورونا لرؤية السيارات',ct_s:'التجربة بموعد أو بدونه خلال أوقات العمل.',ct_addr:'العنوان',ct_hours:'أوقات العمل',ct_phone:'الهاتف وواتساب',ct_map:'الاتجاهات على خرائط Google',rights:'جميع الحقوق محفوظة.',admin:'فضاء البائع',electrique:'كهربائية',demo:'المخزون غير متاح حالياً: نعرض سيارات على سبيل المثال.',loading:'جارٍ تحميل السيارات…',m_notes:'الوصف',prev:'الصورة السابقة',next:'الصورة التالية'},
+en:{cur:'DA',kmu:'km',hpu:'hp',nav_stock:'Cars',nav_fin:'Financing',nav_sell:'Sell',nav_contact:'Contact',hero_t:'Inspected cars, at the price shown.',hero_s:'New and used, checked before sale. Papers in order, test drives on site, quick answers on WhatsApp.',st_cars:'cars in stock',st_new:'brand new',st_from:'starting price',q_t:'Find my car',q_make:'Make',q_budget:'Max budget',q_any:'All',q_nolimit:'No limit',q_go:'Show cars',stock_t:'Our cars',f_t:'Filters',f_q_l:'Search',f_q:'Make, model, trim…',f_make:'Make',f_body:'Body',f_fuel:'Fuel',f_gear:'Gearbox',f_cond:'Condition',f_price:'Max price',f_year:'Min year',f_fav:'My favourites only',f_reset:'Reset',all:'All',sort:'Sort',s_pa:'Price, low to high',s_pd:'Price, high to low',s_y:'Newest',s_k:'Lowest mileage',n_cars:'{n} cars',n_car:'1 car',none:'No car matches these filters.',essence:'Petrol',diesel:'Diesel',gpl:'Petrol + LPG',hybride:'Hybrid',manuelle:'Manual',auto:'Automatic',sedan:'Saloon',hatch:'Hatchback',suv:'SUV',pickup:'Pick-up',new:'New',used:'Used',reserved:'Reserved',details:'Details',cmp:'Compare',mil:'{n} million centimes',year:'Year',km:'Mileage',fuel:'Fuel',gear:'Gearbox',body:'Body',hp:'Power',hand:'Owners',price:'Price',h0:'New',h1:'1 owner',h2:'2 owners',h3:'3+ owners',m_specs:'Specifications',m_opts:'Equipment',m_wa:'Message on WhatsApp',m_call:'Call',m_fin:'Estimate a loan',m_close:'Close',m_res:'This car is reserved. Ask us for a similar one.',fav:'Favourite',addfav:'Add to favourites',wa_car:"Hello, I'm interested in the {car} {year} listed at {price}. Is it available for a test drive?",wa_hi:"Hello, I'd like information about your cars.",o_clim:'Air conditioning',o_gps:'Navigation',o_camera:'Reversing camera',o_bt:'Bluetooth',o_jantes:'Alloy wheels',o_toit:'Sunroof',o_cuir:'Leather seats',o_regul:'Cruise control',o_ecran:'Touchscreen',o_carnet:'Service book',c_sel:'{n}/3 to compare',c_go:'Compare',c_clear:'Clear',c_t:'Comparison',c_max:'3 cars at most.',c_best:'The best value in each row is in green.',fin_t:'Estimate your loan',fin_s:'Pick a car from stock or enter a price, then set the deposit and term.',fin_car:'Car from stock',fin_other:'Other price',fin_price:'Vehicle price (DA)',fin_down:'Deposit',fin_months:'Term',months:'{n} months',fin_rate:'Annual rate (%)',fin_mo:'Estimated monthly payment',per_mo:'per month for {n} months',fin_dp:'Deposit',fin_loan:'Amount financed',fin_int:'Cost of credit',fin_total:'Total cost',fin_note:'Indicative estimate. Rate, minimum deposit and formula (standard loan or murabaha) are set by your bank.',sell_t:'Sell or trade in your car',sell_s:"Describe your car and we'll call you back with a purchase offer, or a trade-in on a car from stock.",sell_l1:'Free valuation after an on-site inspection',sell_l2:'Paid on the day of sale',sell_l3:'We prepare the ownership transfer with you',s_make:'Make',s_model:'Model',s_year:'Year',s_km:'Mileage',s_price:'Asking price (DA)',s_phone:'Your phone',s_city:'Wilaya',s_go:'Prepare message',s_err:'Enter at least the make, model and your phone.',s_ready:'Message ready. Send it on WhatsApp, or call us on',s_open:'Open WhatsApp',sell_msg:"Hello, I'd like to sell my car: {make} {model} {year}, {km} km, asking {price} DA. Wilaya: {city}. My number: {phone}.",sv_t:'Why buy from us',sv1:'Pre-sale inspection',sv1d:'Engine, gearbox, body and electronics checked; you get the report.',sv2:'Papers in order',sv2d:'Registration, roadworthiness test and transfer prepared with you.',sv3:'Trade-in',sv3d:'Your old car comes off the price, valued the same day.',sv4:'Financing',sv4d:'Loan or murabaha file prepared with your bank.',ct_t:'Come and see the cars',ct_s:'Test drives with or without an appointment, during opening hours.',ct_addr:'Address',ct_hours:'Opening hours',ct_phone:'Phone and WhatsApp',ct_map:'Directions on Google Maps',rights:'All rights reserved.',admin:'Dealer area',electrique:'Electric',demo:'Online stock unavailable right now: showing example cars.',loading:'Loading cars…',m_notes:'Description',prev:'Previous photo',next:'Next photo'}
 };
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 const CHAT='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7.5z"/></svg>';
@@ -415,7 +429,7 @@ const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let lang=store.get('ba-lang','fr');if(!I[lang])lang='fr';
-const favs=new Set(store.get('ba-favs',[]).filter(id=>CARS.some(c=>c.id===id)));
+const favs=new Set(store.get('ba-favs',[]));
 let cmp=[],cur=0;
 const DEF={q:'',make:'',body:'',fuel:'',gear:'',cond:'',year:0,max:0,fav:false};
 const st={...DEF,sort:'pa'};
@@ -427,30 +441,10 @@ const kmTxt=c=>nf.format(c.km)+' '+t('kmu');
 const name=c=>esc(c.make+' '+c.model);
 const waLink=m=>'https://wa.me/'+SHOP.wa+'?text='+encodeURIComponent(m);
 const uniq=k=>[...new Set(CARS.map(c=>c[k]))];
-const PRICES=CARS.map(c=>c.price);
-const PMIN=Math.floor(Math.min(...PRICES)/100000)*100000,PMAX=Math.ceil(Math.max(...PRICES)/100000)*100000;
+let PMIN=0,PMAX=10000000;
+const minPrice=()=>CARS.length?Math.min(...CARS.map(c=>c.price)):0;
 
-/* ---- car drawings, one shape per body type (side view, nose on the left) ---- */
-const SH={
-sedan:{b:'M22 150C22 132 30 124 52 120L135 108C160 92 175 76 195 72L262 70C285 72 305 90 322 104L366 110C376 114 380 128 378 150L376 160L337 160A32 32 0 0 0 273 160L127 160A32 32 0 0 0 63 160L26 160Z',w:'M150 106C170 92 182 80 198 78L258 76C278 78 294 92 308 104Z',p:[[227,72,38]],wh:[95,305],a:32,r:26,y:160,hl:[38,131],tl:[367,116,10,10],d:'M233 110V156M120 112V156',sh:'M52 124L366 114'},
-hatch:{b:'M40 150C40 132 48 124 70 120L140 110C162 92 178 76 200 72L290 70C310 72 322 90 330 110C334 124 336 138 334 150L332 160L313 160A30 30 0 0 0 253 160L137 160A30 30 0 0 0 77 160L44 160Z',w:'M152 108C172 92 184 80 204 78L286 76C300 80 310 94 316 108Z',p:[[234,72,38]],wh:[107,283],a:30,r:25,y:160,hl:[55,131],tl:[324,112,8,14],d:'M240 111V156',sh:'M70 124L328 116'},
-suv:{b:'M24 150C24 126 32 116 56 112L132 104C150 84 164 64 186 58L300 56C330 58 350 70 366 96C374 110 378 130 376 150L374 158L334 158A34 34 0 0 0 266 158L134 158A34 34 0 0 0 66 158L28 158Z',w:'M146 102C160 84 172 70 190 66L300 64C322 66 338 78 350 98Z',p:[[232,58,46],[298,57,44]],wh:[100,300],a:34,r:29,y:158,hl:[38,125],tl:[362,102,10,16],d:'M237 104V152',sh:'M56 116L368 106',rail:'M190 53L304 51'},
-pickup:{b:'M22 150C22 130 30 122 52 118L120 110C138 90 150 72 170 66L230 64C238 66 242 80 244 104L380 104L382 150L380 158L342 158A32 32 0 0 0 278 158L127 158A32 32 0 0 0 63 158L26 158Z',w:'M134 106C150 88 160 76 174 72L226 70C232 76 234 90 235 106Z',p:[[186,66,42]],wh:[95,310],a:32,r:28,y:158,hl:[36,129],tl:[374,108,7,14],d:'M190 108V152M248 106V150',sh:'M52 122L380 110'}
-};
-function carG(c,live){
-  const s=SH[c.body]||SH.sedan,col=c.color,r=s.r,cx=(s.wh[0]+s.wh[1])/2,rx=(s.wh[1]-s.wh[0])/2+78,seg=(r*.4*2*Math.PI/10).toFixed(2);
-  const wheel=x=>`<g transform="translate(${x} ${s.y})"><circle r="${r}" fill="#15181a"/><g${live?' class="spin"':''}><circle r="${r*.62}" fill="#c7ccd1"/><circle r="${r*.4}" fill="none" stroke="#7f878e" stroke-width="${r*.24}" stroke-dasharray="${seg} ${seg}"/><circle r="${r*.15}" fill="#596167"/></g></g>`;
-  return `<ellipse cx="${cx}" cy="${s.y+r+1}" rx="${rx}" ry="7" fill="#000" opacity=".22"/>`+
-  (s.rail?`<path d="${s.rail}" stroke="#2a2e31" stroke-width="4" stroke-linecap="round"/>`:'')+
-  s.wh.map(x=>`<path d="M${x-s.a} ${s.y}A${s.a} ${s.a} 0 0 1 ${x+s.a} ${s.y}Z" fill="#0e1012"/>`).join('')+
-  `<path d="${s.b}" fill="${col}"/><path d="${s.w}" fill="url(#gGlass)"/>`+
-  s.p.map(([x,y,h])=>`<rect x="${x}" y="${y}" width="7" height="${h}" fill="${col}"/>`).join('')+
-  `<path d="${s.b}" fill="url(#gShade)" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`+
-  `<path d="${s.sh}" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="${s.d}" stroke="#000" stroke-opacity=".22" stroke-width="1.5"/>`+
-  `<ellipse cx="${s.hl[0]}" cy="${s.hl[1]}" rx="9" ry="5" fill="#fff6d2"/><rect x="${s.tl[0]}" y="${s.tl[1]}" width="${s.tl[2]}" height="${s.tl[3]}" rx="2" fill="#a3001b"/>`+
-  s.wh.map(wheel).join('');
-}
-const pic=c=>c.photo?`<img src="${esc(c.photo)}" alt="${name(c)}" loading="lazy">`:`<svg viewBox="0 0 400 200" role="img" aria-label="${name(c)}">${carG(c)}</svg>`;
+const pic=c=>c.photos&&c.photos.length?`<img src="${esc(c.photos[0])}" alt="${name(c)}" loading="lazy">`:`<svg viewBox="0 0 400 200" role="img" aria-label="${name(c)}">${carG(c)}</svg>`;
 const badge=c=>c.res?`<span class="badge res">${t('reserved')}</span>`:c.cond==='new'?`<span class="badge new">${t('new')}</span>`:c.hand===1?`<span class="badge">${t('h1')}</span>`:'';
 
 /* ---- hero scene ---- */
@@ -459,17 +453,18 @@ function scene(){
   const bs=[];
   for(let i=0;i<48;i++){const x=50+rnd()*420,w=16+rnd()*22,h=12+rnd()*22,b=214-48*(1-((x-260)/230)**2);bs.push([x,w,h,b]);}
   bs.sort((a,b)=>a[3]-b[3]);
-  const town=bs.map(([x,w,h,b])=>`<rect x="${x.toFixed(1)}" y="${(b-h).toFixed(1)}" width="${w.toFixed(1)}" height="${(h+8).toFixed(1)}" fill="var(--town)"/><rect x="${(x+w*.38).toFixed(1)}" y="${(b-h+5).toFixed(1)}" width="${(w*.2).toFixed(1)}" height="5" fill="var(--m3)" opacity=".5"/>`).join('');
-  const palm=(x,y,h,k)=>{const tx=x+k*20,ty=y-h;let f='';for(const [dx,dy] of [[-50,10],[-38,-16],[-12,-28],[14,-26],[40,-14],[52,10]])f+=`<path d="M${tx} ${ty}q${dx*.5} ${dy-16} ${dx} ${dy}"/>`;return `<path d="M${x} ${y}Q${x+k*4} ${y-h*.6} ${tx} ${ty}" stroke-width="9"/>${f}`;};
+  const town=bs.map(([x,w,h,b])=>`<rect x="${x.toFixed(1)}" y="${(b-h).toFixed(1)}" width="${w.toFixed(1)}" height="${(h+8).toFixed(1)}" fill="var(--town)"/><rect x="${(x-1).toFixed(1)}" y="${(b-h-3).toFixed(1)}" width="${(w+2).toFixed(1)}" height="4" fill="var(--roof)"/><rect x="${(x+w*.38).toFixed(1)}" y="${(b-h+5).toFixed(1)}" width="${(w*.2).toFixed(1)}" height="5" fill="var(--m3)" opacity=".5"/>`).join('');
+  const olive=(x,y,k)=>`<path d="M${x} ${y}q${-4*k} -16 ${2*k} -30" stroke="var(--tree)" stroke-width="${7*k}" fill="none" stroke-linecap="round"/>`+[[-22,-34,20],[0,-46,24],[22,-36,19],[-8,-28,16],[12,-26,15]].map(([dx,dy,r])=>`<circle cx="${x+dx*k}" cy="${y+dy*k}" r="${r*k}" fill="var(--tree)"/>`).join('');
+  const tower=`<rect x="252" y="118" width="18" height="52" fill="var(--town)"/><path d="M249 119L261 96 273 119Z" fill="var(--roof)"/><rect x="257" y="126" width="8" height="12" rx="4" fill="var(--m3)" opacity=".6"/>`;
   $('#scene').innerHTML=`<circle cx="1000" cy="150" r="105" fill="var(--sun)"/>
 <path d="M0 236L110 196 200 210 320 168 450 206 590 176 730 200 870 156 1010 196 1140 170 1280 200 1400 180V262H0Z" fill="var(--m1)"/>
-<path d="M30 224Q260 112 490 224Z" fill="var(--m2)"/>${town}
+<path d="M30 224Q260 112 490 224Z" fill="var(--m2)"/>${tower}${town}
 <path d="M0 252C200 226 420 238 640 242S1060 228 1400 240V270H0Z" fill="var(--m3)"/>
-<g fill="none" stroke="var(--palm)" stroke-linecap="round" stroke-width="7">${palm(150,250,118,1)}${palm(1240,250,128,-1)}${palm(1320,252,92,1)}</g>
+${olive(120,254,1.15)}${olive(1210,254,1.3)}${olive(1330,256,.9)}
 <rect y="250" width="1400" height="70" fill="var(--road)"/>
 <path d="M0 254H1400" stroke="var(--paint)" stroke-width="3"/>
 <path class="dash" d="M0 300H1400" stroke="var(--paint)" stroke-width="5" stroke-dasharray="46 34"/>
-<g transform="translate(450 46) scale(1.25)">${carG({body:'sedan',color:'#d21034'},true)}</g>`;
+<g transform="translate(450 46) scale(1.25)">${carG({body:'sedan',color:'#f1bf00'},true)}</g>`;
 }
 
 /* ---- stock ---- */
@@ -482,13 +477,13 @@ const card=c=>`<article class="car${c.res?' is-res':''}">
 <p class="price"><b>${money(c.price)}</b><span>${mil(c.price)}</span></p>
 <div class="cact"><label class="cmpl"><input type="checkbox" data-cmp="${c.id}"${cmp.includes(c.id)?' checked':''}>${t('cmp')}</label><a class="btn sm" href="#car-${c.id}" data-open="${c.id}">${t('details')}</a></div></div></article>`;
 function renderGrid(){
-  const l=list();
-  $('#grid').innerHTML=l.map(card).join('');
-  $('#empty').hidden=l.length>0;
+  const l=loading?[]:list();
+  $('#grid').innerHTML=loading?`<p class="empty">${t('loading')}</p>`:l.map(card).join('');
+  $('#empty').hidden=loading||l.length>0;
   $('#count').textContent=l.length===1?t('n_car'):t('n_cars',{n:l.length});
   const n=Object.keys(DEF).filter(k=>st[k]!==DEF[k]).length;
   $('#fcount').textContent=n?String(n):'';
-  $('#favn').textContent=favs.size;
+  $('#favn').textContent=CARS.filter(c=>favs.has(c.id)).length;
   $('#favbtn').classList.toggle('on',st.fav);
   $('#favbtn').setAttribute('aria-label',t('f_fav'));
 }
@@ -511,9 +506,9 @@ function syncFilters(){
   $('#fmax').value=st.max||PMAX;$('#fmaxv').textContent=st.max?money(st.max):t('q_nolimit');
 }
 function renderStats(){
-  $('#sn').textContent=CARS.length;
-  $('#snew').textContent=CARS.filter(c=>c.cond==='new').length;
-  $('#sfrom').textContent=money(Math.min(...PRICES));
+  $('#sn').textContent=loading?'…':CARS.length;
+  $('#snew').textContent=loading?'…':CARS.filter(c=>c.cond==='new').length;
+  $('#sfrom').textContent=loading||!CARS.length?'…':money(minPrice());
 }
 
 /* ---- favourites and compare ---- */
@@ -534,7 +529,7 @@ function renderCbar(){
 }
 function renderCmp(){
   const cs=cmp.map(id=>CARS.find(c=>c.id===id));
-  const rows=[['price',c=>c.price,-1,c=>money(c.price)],['year',c=>c.year,1,c=>c.year],['km',c=>c.km,-1,kmTxt],['hp',c=>c.hp,1,c=>c.hp+' '+t('hpu')],['fuel',0,0,c=>t(c.fuel)],['gear',0,0,c=>t(c.gear)],['body',0,0,c=>t(c.body)],['hand',c=>c.hand,-1,c=>t('h'+c.hand)],['m_opts',c=>c.opts.length,1,c=>c.opts.length]];
+  const rows=[['price',c=>c.price,-1,c=>money(c.price)],['year',c=>c.year,1,c=>c.year],['km',c=>c.km,-1,kmTxt],['hp',c=>c.hp||0,1,c=>c.hp?c.hp+' '+t('hpu'):'-'],['fuel',0,0,c=>t(c.fuel)],['gear',0,0,c=>t(c.gear)],['body',0,0,c=>t(c.body)],['hand',c=>c.hand,-1,c=>t('h'+c.hand)],['m_opts',c=>c.opts.length,1,c=>c.opts.length]];
   $('#ctable').innerHTML=`<table class="ctable"><thead><tr><th></th>${cs.map(c=>`<th><svg class="cpic" viewBox="0 0 400 200" aria-hidden="true">${carG(c)}</svg><a href="#car-${c.id}" data-open="${c.id}">${name(c)}</a></th>`).join('')}</tr></thead><tbody>${rows.map(([k,f,dir,show])=>{
     let best=null;if(f){const v=cs.map(f);if(new Set(v).size>1)best=dir>0?Math.max(...v):Math.min(...v);}
     return `<tr><th>${t(k)}</th>${cs.map(c=>`<td${best!==null&&f(c)===best?' class="best"':''}>${esc(show(c))}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
@@ -544,15 +539,15 @@ function renderCmp(){
 function renderModal(){
   const c=CARS.find(x=>x.id===cur);if(!c)return;
   const msg=t('wa_car',{car:c.make+' '+c.model,year:c.year,price:money(c.price)});
-  const specs=[['year',c.year],['km',kmTxt(c)],['fuel',t(c.fuel)],['gear',t(c.gear)],['body',t(c.body)],['hp',c.hp+' '+t('hpu')],['hand',t('h'+c.hand)]];
+  const specs=[['year',c.year],['km',kmTxt(c)],['fuel',t(c.fuel)],['gear',t(c.gear)],['body',t(c.body)],['hp',c.hp?c.hp+' '+t('hpu'):'-'],['hand',t('h'+c.hand)]];
   $('#dlgBody').innerHTML=`<button class="x" type="button" data-close aria-label="${esc(t('m_close'))}">×</button>
-<div class="mgrid"><div class="mpic">${pic(c)}${badge(c)}</div>
+<div class="mgrid"><div class="mpic">${c.photos&&c.photos.length>1?`<div class="gal" id="gal">${c.photos.map(u=>`<img src="${esc(u)}" alt="${name(c)}">`).join('')}</div><button type="button" class="gnav gprev" data-g="-1" aria-label="${esc(t('prev'))}">‹</button><button type="button" class="gnav gnext" data-g="1" aria-label="${esc(t('next'))}">›</button>`:pic(c)}${badge(c)}</div>
 <div class="minfo"><h2>${name(c)}</h2><p class="ver">${esc(c.ver)}</p><p class="price big"><b>${money(c.price)}</b><span>${mil(c.price)}</span></p>
 ${c.res?`<p class="warn">${t('m_res')}</p>`:''}
 <div class="acts"><a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">${CHAT}${t('m_wa')}</a><a class="btn ghost" href="tel:+${SHOP.wa}">${PHONE_I}<span>${t('m_call')} <span dir="ltr">${esc(SHOP.phone)}</span></span></a>
 <button class="btn ghost" type="button" data-fin="${c.id}">${t('m_fin')}</button><button class="btn ghost" type="button" data-fav="${c.id}" aria-pressed="${favs.has(c.id)}">${HEART}${t('fav')}</button></div></div></div>
 <div class="mgrid2"><section><h3>${t('m_specs')}</h3><dl class="specs">${specs.map(([k,v])=>`<dt>${t(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>
-<section><h3>${t('m_opts')}</h3><ul class="opts">${c.opts.map(o=>`<li>${CHECK}${t('o_'+o)}</li>`).join('')}</ul></section></div>`;
+<section><h3>${t('m_opts')}</h3><ul class="opts">${c.opts.map(o=>`<li>${CHECK}${t('o_'+o)}</li>`).join('')}</ul></section></div>${c.notes?`<section class="notes"><h3>${t('m_notes')}</h3><p>${esc(c.notes)}</p></section>`:''}`;
   $$('#dlg .heart svg, #dlg [data-fav] svg').forEach(s=>{s.setAttribute('class','ic');s.style.fill=favs.has(c.id)?'var(--red)':'none';s.style.stroke=favs.has(c.id)?'var(--red)':'currentColor'});
 }
 const setHash=h=>{try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}};
@@ -564,11 +559,13 @@ function openCar(id){
 function openDlg(d){try{d.showModal()}catch(e){d.setAttribute('open','')}}
 $('#dlg').addEventListener('close',()=>{if(/^#car-/.test(location.hash))setHash('')});
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+const gstep=d=>{const g=$('#gal');if(g)g.scrollBy({left:d*(document.documentElement.dir==='rtl'?-1:1)*g.clientWidth,behavior:'smooth'})};
+$('#dlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')gstep((e.key==='ArrowRight'?1:-1)*(document.documentElement.dir==='rtl'?-1:1))});
 const fromHash=()=>{const m=location.hash.match(/^#car-(\d+)$/);if(m)openCar(+m[1])};
 addEventListener('hashchange',fromHash);
 
 /* ---- finance ---- */
-const fin={car:CARS[0].id,price:CARS[0].price,down:30,months:36,rate:7};
+const fin={car:'',price:3500000,down:30,months:36,rate:7};
 function renderFinInputs(){
   fill($('#fcar'),[...CARS.map(c=>[c.id,c.make+' '+c.model+' '+c.year+' ('+money(c.price)+')']),['',t('fin_other')]],fin.car);
   $('#fprice').value=fin.price;$('#fdown').value=fin.down;$('#frate').value=fin.rate;
@@ -580,7 +577,7 @@ function renderFinOut(){
   $('#fdownv').textContent=fin.down+' % ('+money(D)+')';
   $('#fmo').textContent=money(Math.round(M));
   $('#fper').textContent=t('per_mo',{n});
-  const parts=[['fin_dp',D,'#ffffff'],['fin_loan',L,'#7fd3a2'],['fin_int',I2,'#ff6a80']];
+  const parts=[['fin_dp',D,'#ffffff'],['fin_loan',L,'#f1bf00'],['fin_int',I2,'#3a0608']];
   $('#fbar').innerHTML=parts.map(([,v,c])=>`<i style="width:${(v/T*100).toFixed(2)}%;background:${c}"></i>`).join('');
   $('#fleg').innerHTML=parts.map(([k,v,c])=>`<div><dt><span class="sw" style="background:${c}"></span>${t(k)}</dt><dd>${money(Math.round(v))}</dd></div>`).join('')+`<div><dt>${t('fin_total')}</dt><dd>${money(Math.round(D+L+I2))}</dd></div>`;
 }
@@ -604,7 +601,7 @@ $('#sellf').addEventListener('submit',e=>{
 const bind=(id,k,ev,cast)=>$(id).addEventListener(ev,e=>{st[k]=cast?cast(e.target):e.target.value;renderGrid()});
 bind('#fq','q','input');bind('#fmake','make','change');bind('#fbody2','body','change');bind('#ffuel','fuel','change');bind('#fgear','gear','change');bind('#fcond','cond','change');
 bind('#fyear','year','change',el=>+el.value);bind('#ffav','fav','change',el=>el.checked);bind('#sort','sort','change');
-const fmax=$('#fmax');fmax.min=PMIN;fmax.max=PMAX;fmax.step=50000;
+const fmax=$('#fmax');
 fmax.addEventListener('input',()=>{const v=+fmax.value;st.max=v>=PMAX?0:v;$('#fmaxv').textContent=st.max?money(st.max):t('q_nolimit');renderGrid()});
 $('#freset').addEventListener('click',()=>{Object.assign(st,DEF);syncFilters();renderGrid()});
 $('#ftoggle').addEventListener('click',()=>{const f=$('#filters'),o=!f.classList.contains('open');f.classList.toggle('open',o);$('#ftoggle').setAttribute('aria-expanded',o)});
@@ -615,7 +612,8 @@ $('#cgo').addEventListener('click',()=>{renderCmp();openDlg($('#cdlg'))});
 
 /* ---- one click handler for cards, dialogs and chips ---- */
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-fav],[data-open],[data-close],[data-uncmp],[data-fin]');if(!el)return;
+  const el=e.target.closest('[data-fav],[data-open],[data-close],[data-uncmp],[data-fin],[data-g]');if(!el)return;
+  if(el.dataset.g){gstep(+el.dataset.g);return}
   if(el.dataset.fav){e.preventDefault();toggleFav(+el.dataset.fav);return}
   if(el.dataset.open){e.preventDefault();if($('#cdlg').open)$('#cdlg').close();openCar(+el.dataset.open);return}
   if(el.hasAttribute('data-close')){el.closest('dialog').close();return}
@@ -631,18 +629,42 @@ function applyLang(l){
   $$('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
   $$('[data-ip]').forEach(el=>el.placeholder=t(el.dataset.ip));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
-  $('#ctwa').href=waLink(t('wa_hi'));
+  applyShop();
   renderOptions();renderStats();renderGrid();renderCbar();renderFinInputs();renderFinOut();
   if($('#dlg').open)renderModal();
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.l)));
 
-$$('.ph').forEach(el=>el.textContent=SHOP.phone);
-$('#maplink').href=SHOP.map;
+function applyShop(){
+  $$('.ph').forEach(el=>el.textContent=SHOP.phone);
+  $$('.sname').forEach(el=>el.textContent=SHOP.name);
+  document.title=SHOP.name;
+  $('#maplink').href=SHOP.map||'#';$('#maplink').hidden=!SHOP.map;
+  $('#caddr').textContent=SHOP.addr[lang]||SHOP.addr.fr;
+  $('#chours').textContent=SHOP.hours[lang]||SHOP.hours.fr;
+  $('#ctwa').href=waLink(t('wa_hi'));
+}
+function prep(){
+  if(CARS.length){PMIN=Math.floor(minPrice()/100000)*100000;PMAX=Math.ceil(Math.max(...CARS.map(c=>c.price))/100000)*100000||100000}
+  fmax.min=PMIN;fmax.max=PMAX;fmax.step=50000;
+  if(!CARS.some(c=>c.id===fin.car)){const c=CARS[0];fin.car=c?c.id:'';if(c)fin.price=c.price}
+}
+async function load(){
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+  try{
+    const h={apikey:DB.key,Authorization:'Bearer '+DB.key},o={headers:h,signal:ctl.signal};
+    const [cr,sr]=await Promise.all([fetch(DB.url+'/rest/v1/cars?select=id,make,model,version,year,km,fuel,gear,body,hp,color,price,cond,hand,reserved,opts,photos,notes&published=eq.true&sold=eq.false&order=created_at.desc',o),fetch(DB.url+'/rest/v1/settings?select=*&id=eq.1',o)]);
+    if(!cr.ok||!sr.ok)throw new Error('HTTP '+cr.status+'/'+sr.status);
+    const rows=await cr.json(),[st2]=await sr.json();
+    CARS=rows.map(r=>({id:r.id,make:r.make,model:r.model,ver:r.version,year:r.year,km:r.km,fuel:r.fuel,gear:r.gear,body:r.body,hp:r.hp,color:r.color,price:+r.price,cond:r.cond,hand:r.hand,res:r.reserved,opts:r.opts||[],photos:r.photos||[],notes:r.notes||''}));
+    if(st2)SHOP={name:st2.name,phone:st2.phone,wa:st2.whatsapp,map:st2.map_url,addr:{fr:st2.address_fr,ar:st2.address_ar,en:st2.address_en},hours:{fr:st2.hours_fr,ar:st2.hours_ar,en:st2.hours_en}};
+  }catch(e){CARS=SAMPLE;$('#demo').hidden=false}
+  clearTimeout(tm);loading=false;prep();applyLang(lang);fromHash();
+}
 $('#yr').textContent=new Date().getFullYear();
 scene();
 applyLang(lang);
-fromHash();
+load();
 }
 </script>
 </body>
