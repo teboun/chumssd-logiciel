@@ -56,3 +56,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the phases.
 ## Chumssd Gestion — application Mac, Windows et téléphone
 
 [`chumssd-gestion/`](chumssd-gestion/README.md) : le même logiciel (caisse, ventes, factures, stock, clients, achats, dépenses, rapports), en application de bureau **Mac** et **Windows** et en application web pour **téléphone**. Les données sont en ligne (Supabase) et partagées en temps réel entre tous les appareils, avec un compte **administrateur** et des comptes **employés** (sans accès aux bénéfices, dépenses, achats, rapports ni réglages). Installateurs fabriqués par GitHub Actions à chaque modification sur `main`, publiés dans la Release `gestion-v<version>`. Voir [chumssd-gestion/README.md](chumssd-gestion/README.md).
+
+## Bladi Auto — site de vente de voitures
+
+[`cars-website/index.html`](cars-website/index.html) : site vitrine d'un vendeur de voitures, en un seul fichier (ouvrir dans un navigateur ou héberger tel quel). Français, arabe (RTL) et anglais ; stock avec filtres, favoris, comparateur (3 voitures), simulateur de crédit, formulaire « vendez votre voiture » et contact WhatsApp. Le stock, le téléphone, WhatsApp et l'adresse se modifient en haut du `<script>` (`SHOP` et `CARS`) ; `photo:'photos/xxx.jpg'` sur une voiture remplace le dessin par une vraie photo.
