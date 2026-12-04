@@ -61,6 +61,8 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the phases.
 
 [`cars-website/`](cars-website/) : site d'un vendeur de voitures (thème Espagne, rouge et or). Français, arabe (RTL) et anglais.
 
+En ligne : **https://bladi-auto.netlify.app** (espace vendeur : https://bladi-auto.netlify.app/admin.html). Projet Netlify `bladi-auto`, déployé en envoyant le dossier `cars-website/` (`netlify.toml` : publication du dossier tel quel).
+
 - `index.html` : le site public (stock avec filtres, favoris, comparateur, galerie photos, simulateur de crédit, « vendez votre voiture », contact WhatsApp). Il lit le stock et les infos du garage dans Supabase (projet `bladi-auto`) ; si la base est injoignable, il affiche des voitures d'exemple avec un avertissement.
 - `admin.html` : l'espace vendeur. Connexion par e-mail et mot de passe ; ajouter, modifier, supprimer une voiture, cocher En ligne / Réservée / Vendue, envoyer des photos (réduites automatiquement), modifier téléphone, WhatsApp, adresse et horaires.
 - Première connexion : créer le compte dans `admin.html`, confirmer l'e-mail, se connecter, puis entrer le **code d'installation** (une seule fois). Seul ce compte peut ensuite modifier le site.
